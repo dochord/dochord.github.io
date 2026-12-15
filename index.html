@@ -83,7 +83,7 @@
                         <a href="#harga" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white font-bold text-base shadow-xl shadow-red-600/25 transition text-center">
                             Lihat Paket Belajar →
                         </a>
-                        <button onclick="openSampleModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold text-base transition flex items-center justify-center gap-2">
+                        <button type="button" onclick="openSampleModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold text-base transition flex items-center justify-center gap-2">
                             <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/>
                             </svg>
@@ -114,3 +114,511 @@
                             <div class="flex items-center gap-2">
                                 <span class="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
                                 <span class="text-xs font-bold tracking-widest uppercase text-zinc-300">DoChord Mini Amp & Tuner</span>
+                            </div>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono">E-A-D-G-B-E</span>
+                        </div>
+
+                        <p class="text-xs text-zinc-400 mb-4">
+                            Klik senar di bawah ini untuk mendengar nada standar tuning gitar elektrik (Pelajari cara tuning di <span class="text-red-400 font-medium">Modul 1</span>):
+                        </p>
+
+                        <!-- Interactive Strings -->
+                        <div class="grid grid-cols-6 gap-2 mb-6">
+                            <button type="button" onclick="playNote(82.41, 'E2 (Senar 6)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-red-500/60 transition">
+                                <span class="text-xs text-zinc-500 mb-1">6</span>
+                                <span class="font-display text-lg font-bold text-white">E</span>
+                            </button>
+                            <button type="button" onclick="playNote(110.00, 'A2 (Senar 5)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-red-500/60 transition">
+                                <span class="text-xs text-zinc-500 mb-1">5</span>
+                                <span class="font-display text-lg font-bold text-white">A</span>
+                            </button>
+                            <button type="button" onclick="playNote(146.83, 'D3 (Senar 4)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-red-500/60 transition">
+                                <span class="text-xs text-zinc-500 mb-1">4</span>
+                                <span class="font-display text-lg font-bold text-white">D</span>
+                            </button>
+                            <button type="button" onclick="playNote(196.00, 'G3 (Senar 3)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-red-500/60 transition">
+                                <span class="text-xs text-zinc-500 mb-1">3</span>
+                                <span class="font-display text-lg font-bold text-white">G</span>
+                            </button>
+                            <button type="button" onclick="playNote(246.94, 'B3 (Senar 2)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-red-500/60 transition">
+                                <span class="text-xs text-zinc-500 mb-1">2</span>
+                                <span class="font-display text-lg font-bold text-white">B</span>
+                            </button>
+                            <button type="button" onclick="playNote(329.63, 'E4 (Senar 1)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-red-500/60 transition">
+                                <span class="text-xs text-zinc-500 mb-1">1</span>
+                                <span class="font-display text-lg font-bold text-white">e</span>
+                            </button>
+                        </div>
+
+                        <div id="audioStatus" class="text-center text-xs text-zinc-400 bg-zinc-950/80 border border-zinc-800/80 rounded-lg py-2 px-3 mb-5 font-mono">
+                            Status: Siap — Klik senar atau coba Riff Demo
+                        </div>
+
+                        <!-- Power Chord Demo Button -->
+                        <button type="button" onclick="playPowerChordDemo()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-zinc-800 to-zinc-800 hover:from-red-950/60 hover:to-orange-950/60 border border-zinc-700 hover:border-red-500/50 text-sm font-semibold text-white transition flex items-center justify-center gap-2">
+                            <span class="text-red-500">⚡</span> Dengarkan Contoh Power Chord Rock (Modul 4)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mentor Profile Section -->
+    <section id="mentor" class="py-16 bg-zinc-950 border-t border-zinc-900">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="bg-zinc-900/70 border border-zinc-800 rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8">
+                <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-gradient-to-br from-red-600 via-orange-600 to-amber-500 p-1 shrink-0 shadow-xl shadow-red-600/20">
+                    <div class="w-full h-full bg-zinc-950 rounded-xl flex flex-col items-center justify-center text-center p-2">
+                        <svg class="w-12 h-12 text-red-500 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                        </svg>
+                        <span class="font-display text-sm font-bold tracking-wider text-white">MANDO</span>
+                    </div>
+                </div>
+                <div class="text-center md:text-left">
+                    <div class="inline-block px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-semibold uppercase tracking-wider mb-3">
+                        Tentang Mentor Anda
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold uppercase text-white mb-3">
+                        Belajar Langsung Bersama <span class="text-red-500">Mando</span>
+                    </h2>
+                    <p class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-4">
+                        Berpengalaman aktif sebagai <strong class="text-white">Gitaris Gereja</strong> dan <strong class="text-white">Pengajar Privat Gitar Elektrik</strong>. Kurikulum di <strong class="text-white">DoChord</strong> disusun langsung dari pengalaman mengajar pemula di lapangan—fokus pada teknik yang benar-benar terpakai saat bermain band, ibadah, maupun nge-jam bareng teman, tanpa bikin pusing teori di awal.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs text-zinc-400">
+                        <span class="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800">🎸 Spesialis Pemula dari Nol</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800">⛪ Pengalaman Live & Stage</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800">💬 Konsultasi Langsung via WA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="kurikulum" class="py-20 bg-zinc-950 border-t border-zinc-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-14">
+                <span class="text-red-500 font-semibold text-sm uppercase tracking-wider">Peta Belajar Terstruktur</span>
+                <h2 class="text-3xl sm:text-4xl font-bold uppercase text-white mt-2 mb-4">Kurikulum 8 Modul Gitar Elektrik Dasar</h2>
+                <p class="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base">
+                    Dirancang agar setiap modul memberikan progres nyata yang langsung bisa dipraktikkan di gitar elektrik Anda.
+                </p>
+            </div>
+
+            <div class="space-y-3" id="curriculumAccordion">
+                <!-- Modules injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="harga" class="py-20 bg-gradient-to-b from-zinc-950 via-zinc-900/50 to-zinc-950 border-t border-zinc-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-14">
+                <span class="text-orange-400 font-semibold text-sm uppercase tracking-wider">Investasi Skill Sekali Bayar</span>
+                <h2 class="text-3xl sm:text-4xl font-bold uppercase text-white mt-2 mb-4">Pilih Paket Belajar DoChord</h2>
+                <p class="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base">
+                    Akses seumur hidup tanpa biaya langganan bulanan. Pesan langsung terhubung ke WhatsApp Mando.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-stretch">
+                <!-- Paket Starter -->
+                <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-7 flex flex-col card-hover">
+                    <div class="mb-5">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Mandiri</span>
+                        <h3 class="text-2xl font-bold uppercase text-white mt-1">Paket Starter</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Cocok untuk yang suka belajar lewat bacaan & TAB.</p>
+                    </div>
+                    <div class="mb-6 pb-6 border-b border-zinc-800">
+                        <div class="text-xs text-zinc-500 line-through">Rp 129.000</div>
+                        <div class="flex items-baseline gap-1">
+                            <span class="font-display text-4xl font-bold text-white">Rp 69.000</span>
+                            <span class="text-xs text-zinc-400">/ selamanya</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-zinc-300 mb-8 flex-1">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 font-bold">✓</span>
+                            <span>E-Book Panduan Lengkap PDF (Modul 1–8)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 font-bold">✓</span>
+                            <span>File Guitar TAB & Chord Diagram</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 font-bold">✓</span>
+                            <span>5 Backing Track Latihan MP3</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-zinc-500">
+                            <span>✕</span>
+                            <span>Video Tutorial HD Step-by-Step</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-zinc-500">
+                            <span>✕</span>
+                            <span>Grup Diskusi & Koreksi Mentor</span>
+                        </li>
+                    </ul>
+                    <button type="button" onclick="openCheckout('Paket Starter', 'Rp 69.000')" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition">
+                        Pilih Paket Starter
+                    </button>
+                </div>
+
+                <!-- Paket Pro (Best Seller) -->
+                <div class="bg-zinc-900 border-2 border-red-500 rounded-2xl p-7 flex flex-col relative amp-glow card-hover">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-red-600 to-orange-500 text-white text-[11px] font-bold uppercase tracking-widest px-4 py-1 rounded-full shadow-lg">
+                        Paling Diminati • Best Seller
+                    </div>
+                    <div class="mb-5">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-red-400">Rekomendasi Pemula</span>
+                        <h3 class="text-2xl font-bold uppercase text-white mt-1">Paket Pro</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Panduan visual lengkap agar tidak salah posisi jari.</p>
+                    </div>
+                    <div class="mb-6 pb-6 border-b border-zinc-800">
+                        <div class="text-xs text-zinc-500 line-through">Rp 299.000</div>
+                        <div class="flex items-baseline gap-1">
+                            <span class="font-display text-4xl font-bold text-white">Rp 149.000</span>
+                            <span class="text-xs text-zinc-400">/ selamanya</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-zinc-200 mb-8 flex-1">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-red-500 font-bold">✓</span>
+                            <span><strong>Semua Materi Paket Starter</strong> (E-Book & TAB)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-red-500 font-bold">✓</span>
+                            <span><strong>20+ Video Tutorial HD</strong> (Close-up tangan kiri & kanan + TAB berjalan di layar)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-red-500 font-bold">✓</span>
+                            <span><strong>15 Backing Track MP3</strong> (Tempo lambat 75% & normal 100%)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-red-500 font-bold">✓</span>
+                            <span>Akses Grup Diskusi Siswa DoChord</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-zinc-500">
+                            <span>✕</span>
+                            <span>Private Video Call & Koreksi Permainan</span>
+                        </li>
+                    </ul>
+                    <button type="button" onclick="openCheckout('Paket Pro (Best Seller)', 'Rp 149.000')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white font-bold text-sm shadow-lg shadow-red-600/30 transition">
+                        Ambil Paket Pro Sekarang →
+                    </button>
+                </div>
+
+                <!-- Paket VIP -->
+                <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-7 flex flex-col card-hover">
+                    <div class="mb-5">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Intensif</span>
+                        <h3 class="text-2xl font-bold uppercase text-white mt-1">Paket VIP Mentoring</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Bimbingan langsung bersama Mando agar progres lebih cepat.</p>
+                    </div>
+                    <div class="mb-6 pb-6 border-b border-zinc-800">
+                        <div class="text-xs text-zinc-500 line-through">Rp 599.000</div>
+                        <div class="flex items-baseline gap-1">
+                            <span class="font-display text-4xl font-bold text-white">Rp 349.000</span>
+                            <span class="text-xs text-zinc-400">/ selamanya</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-zinc-300 mb-8 flex-1">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-400 font-bold">✓</span>
+                            <span><strong>Semua Materi Paket Pro</strong></span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-400 font-bold">✓</span>
+                            <span><strong>2x Sesi Private Video Call</strong> (45 menit/sesi bersama Mando)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-400 font-bold">✓</span>
+                            <span><strong>Review & Koreksi Video</strong> permainan gitar Anda setiap minggu</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-400 font-bold">✓</span>
+                            <span>Bonus Preset Tone Gitar Elektrik Siap Pakai</span>
+                        </li>
+                    </ul>
+                    <button type="button" onclick="openCheckout('Paket VIP Mentoring', 'Rp 349.000')" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-amber-600/20 hover:border-amber-500/50 border border-zinc-700 text-amber-300 font-semibold text-sm transition">
+                        Daftar Paket VIP
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-zinc-950 border-t border-zinc-900">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <h2 class="text-3xl font-bold uppercase text-white text-center mb-10">Pertanyaan yang Sering Diajukan</h2>
+            <div class="space-y-4 text-sm">
+                <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-5">
+                    <h4 class="font-bold text-white mb-1.5">Apakah harus punya amplifier mahal untuk mulai belajar?</h4>
+                    <p class="text-zinc-400">Tidak perlu. Di Modul 1 dijelaskan cara berlatih menggunakan amplifier latihan kecil, mini amp headphone, maupun aplikasi efek gitar di HP/laptop.</p>
+                </div>
+                <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-5">
+                    <h4 class="font-bold text-white mb-1.5">Saya belum pernah pegang gitar sama sekali, apakah bisa mengikuti?</h4>
+                    <p class="text-zinc-400">Sangat bisa. Materi dimulai dari cara memegang pick, posisi duduk, senam jari dasar, dan tidak menuntut Anda bisa membaca not balok.</p>
+                </div>
+                <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-5">
+                    <h4 class="font-bold text-white mb-1.5">Bagaimana cara mendapatkan materinya setelah memesan?</h4>
+                    <p class="text-zinc-400">Setelah Anda mengisi form pemesanan, Anda akan langsung diarahkan ke WhatsApp Mando untuk konfirmasi pembayaran, dan link akses materi akan dikirimkan ke email Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-zinc-950 border-t border-zinc-900 text-center text-xs text-zinc-500">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="font-display text-lg font-bold text-zinc-300 mb-2">DO<span class="text-red-500">CHORD</span></div>
+            <p class="mb-2">Kursus Gitar Elektrik Dasar Bersama Mando • WhatsApp: 0813-7440-8094</p>
+            <p>© 2026 DoChord Music Education. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Consultation Button -->
+    <a href="https://wa.me/6281374408094?text=Halo%20Mando%2C%20saya%20mau%20tanya-tanya%20tentang%20kursus%20gitar%20elektrik%20di%20DoChord." target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-full shadow-xl shadow-emerald-600/30 transition">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span>Tanya Mando (WA)</span>
+    </a>
+
+    <!-- Free Sample Modal -->
+    <div id="sampleModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-lg w-full p-6 relative">
+            <button type="button" onclick="closeSampleModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl">&times;</button>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-400">Preview Materi Gratis</span>
+            <h3 class="text-2xl font-bold uppercase text-white mt-1 mb-3">Modul 1: Setting Tone Anti-Noise</h3>
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 mb-4 text-xs text-zinc-300 space-y-2 leading-relaxed">
+                <p><strong class="text-white">1. Posisi Pickup Selector:</strong> Gunakan posisi <em>Bridge</em> (paling bawah) untuk suara distorsi rock yang tajam dan bertenaga, atau posisi <em>Neck</em> (paling atas) untuk suara clean yang hangat.</p>
+                <p><strong class="text-white">2. Aturan Gain Pemula:</strong> Jangan memutar knob Gain/Distortion sampai mentok (10). Cukup di angka <strong>5–6</strong> agar artikulasi tiap senar tetap terdengar jelas dan tidak mendengung.</p>
+                <p><strong class="text-white">3. EQ Dasar:</strong> Mulai dari posisi flat (Bass: 5, Middle: 5, Treble: 6).</p>
+            </div>
+            <div class="flex justify-end gap-3">
+                <button type="button" onclick="closeSampleModal()" class="px-4 py-2 rounded-lg bg-zinc-800 text-zinc-300 text-xs font-semibold">Tutup</button>
+                <a href="#harga" onclick="closeSampleModal()" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-semibold">Lanjut ke Modul Lengkap →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal (Connected to Mando's WhatsApp) -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-md w-full p-6 relative">
+            <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl">&times;</button>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Pendaftaran DoChord</span>
+            <h3 id="checkoutTitle" class="text-2xl font-bold uppercase text-white mt-1">Paket Pro</h3>
+            <p id="checkoutPrice" class="text-lg font-bold text-red-400 mb-4">Rp 149.000</p>
+
+            <form onsubmit="handleOrder(event)" class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">Nama Lengkap</label>
+                    <input type="text" id="buyerName" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-red-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">Alamat Email (Untuk Pengiriman Link Materi)</label>
+                    <input type="email" id="buyerEmail" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-red-500">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold shadow-lg transition flex items-center justify-center gap-2">
+                    <span>Pesan via WhatsApp Mando</span>
+                    <span>→</span>
+                </button>
+                <p class="text-[11px] text-zinc-500 text-center">Otomatis membuka WhatsApp ke 0813-7440-8094 dengan detail pesanan Anda.</p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const MANDO_WA_NUMBER = '6281374408094';
+
+        // Curriculum Data
+        const modules = [
+            {
+                num: "MODUL 01",
+                title: "Mengenal Senjata & Setting Awal (Anti-Noise)",
+                desc: "Anatomi gitar elektrik, cara memegang pick, tuning standar E-A-D-G-B-E, serta dasar mengatur suara Clean, Crunch, dan Distortion agar jernih.",
+                free: true
+            },
+            {
+                num: "MODUL 02",
+                title: "Senam Jari & Koordinasi Tangan",
+                desc: "Latihan chromatic 1-2-3-4, sinkronisasi alternate picking (atas-bawah), dan teknik muting dasar meredam senar liar saat memakai distorsi.",
+                free: true
+            },
+            {
+                num: "MODUL 03",
+                title: "Kunci Dasar (Open Chords) & Strumming",
+                desc: "Menguasai kunci wajib C, A, G, E, D, Am, Em, Dm serta latihan perpindahan kunci mulus mengikuti ketukan metronom.",
+                free: false
+            },
+            {
+                num: "MODUL 04",
+                title: "Pondasi Rock & Pop: Power Chords",
+                desc: "Bentuk dasar Power Chords di senar 6 & 5 serta cara menggesernya ke seluruh papan fret untuk memainkan ratusan lagu rock.",
+                free: false
+            },
+            {
+                num: "MODUL 05",
+                title: "Teknik Khas Gitar Elektrik (Ekspresi)",
+                desc: "Menguasai Palm Muting (suara chug rapat), Hammer-on, Pull-off, Slide, dan Bending dasar untuk memberi nyawa pada permainan.",
+                free: false
+            },
+            {
+                num: "MODUL 06",
+                title: "Membaca Tablature (TAB) & Rhythm",
+                desc: "Cara cepat membaca gitar TAB tanpa harus bisa not balok, ditambah pemahaman ketukan 4/4 dan nilai not dasar.",
+                free: false
+            },
+            {
+                num: "MODUL 07",
+                title: "Melodi Pertama: Minor Pentatonic Scale",
+                desc: "Hafalan pola 1 Minor Pentatonic Scale dan cara berlatih improvisasi melodi sederhana di atas backing track.",
+                free: false
+            },
+            {
+                num: "MODUL 08",
+                title: "Tugas Akhir: Mainkan Lagu Pertama!",
+                desc: "Menggabungkan semua teknik untuk memainkan lagu utuh dari intro sampai akhir bersama backing track.",
+                free: false
+            }
+        ];
+
+        const accordionContainer = document.getElementById('curriculumAccordion');
+        modules.forEach((mod, idx) => {
+            const item = document.createElement('div');
+            item.className = "bg-zinc-900/70 border border-zinc-800 rounded-xl overflow-hidden";
+            item.innerHTML = `
+                <button type="button" onclick="toggleModule(${idx})" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-zinc-800/50 transition">
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-red-500/10 text-red-400 border border-red-500/20">${mod.num}</span>
+                        <span class="font-semibold text-sm sm:text-base text-white">${mod.title}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        ${mod.free ? '<span class="hidden sm:inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">Sampel Gratis</span>' : ''}
+                        <span id="icon-${idx}" class="text-zinc-400 font-bold text-lg transition-transform">+</span>
+                    </div>
+                </button>
+                <div id="content-${idx}" class="hidden px-5 pb-4 pt-1 text-xs sm:text-sm text-zinc-400 border-t border-zinc-800/60">
+                    ${mod.desc}
+                </div>
+            `;
+            accordionContainer.appendChild(item);
+        });
+
+        function toggleModule(idx) {
+            const content = document.getElementById(`content-${idx}`);
+            const icon = document.getElementById(`icon-${idx}`);
+            const isHidden = content.classList.contains('hidden');
+            content.classList.toggle('hidden');
+            icon.textContent = isHidden ? '−' : '+';
+        }
+
+        // Web Audio API Synthesizer for Guitar Tuner & Power Chord Demo
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playNote(freq, label) {
+            initAudio();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now);
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1200, now);
+            filter.frequency.exponentialRampToValueAtTime(300, now + 1.4);
+
+            gain.gain.setValueAtTime(0.28, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 1.5);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 1.5);
+
+            document.getElementById('audioStatus').textContent = `Membunyikan: ${label} — ${freq} Hz`;
+        }
+
+        function playPowerChordDemo() {
+            initAudio();
+            const riff = [
+                { notes: [82.41, 123.47, 164.81], time: 0, dur: 0.35, name: "E5 Power Chord" },
+                { notes: [82.41, 123.47, 164.81], time: 0.4, dur: 0.25, name: "E5 Palm Mute" },
+                { notes: [98.00, 146.83, 196.00], time: 0.75, dur: 0.35, name: "G5 Power Chord" },
+                { notes: [110.00, 164.81, 220.00], time: 1.15, dur: 0.65, name: "A5 Power Chord" }
+            ];
+
+            riff.forEach(chord => {
+                setTimeout(() => {
+                    document.getElementById('audioStatus').textContent = `Memainkan Riff: ${chord.name}`;
+                    chord.notes.forEach(freq => {
+                        const now = audioCtx.currentTime;
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        const filter = audioCtx.createBiquadFilter();
+
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now);
+
+                        filter.type = 'lowpass';
+                        filter.frequency.setValueAtTime(1800, now);
+
+                        gain.gain.setValueAtTime(0.16, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + chord.dur);
+
+                        osc.connect(filter);
+                        filter.connect(gain);
+                        gain.connect(audioCtx.destination);
+
+                        osc.start(now);
+                        osc.stop(now + chord.dur);
+                    });
+                }, chord.time * 1000);
+            });
+        }
+
+        // Modals
+        let selectedPackage = '';
+        let selectedPrice = '';
+
+        function openSampleModal() {
+            document.getElementById('sampleModal').classList.remove('hidden');
+        }
+        function closeSampleModal() {
+            document.getElementById('sampleModal').classList.add('hidden');
+        }
+        function openCheckout(pkg, price) {
+            selectedPackage = pkg;
+            selectedPrice = price;
+            document.getElementById('checkoutTitle').textContent = pkg;
+            document.getElementById('checkoutPrice').textContent = price;
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+        function handleOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('buyerName').value.trim();
+            const email = document.getElementById('buyerEmail').value.trim();
+            const message = `Halo Mando, saya *${name}* ingin mendaftar kursus gitar elektrik *DoChord*.\n\n• Paket: *${selectedPackage}*\n• Harga: *${selectedPrice}*\n• Email akses materi: ${email}\n\nMohon info nomor rekening / QRIS untuk pembayarannya. Terima kasih!`;
+            const waUrl = `https://wa.me/${MANDO_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+            closeCheckout();
+        }
+    </script>
+</body>
+</html>
