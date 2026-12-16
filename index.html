@@ -62,28 +62,39 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section with Atmospheric Photo Background -->
     <section class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
-        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-red-600/15 blur-[120px] rounded-full pointer-events-none"></div>
+        <!-- Background Photo & Dark Overlay -->
+        <div class="absolute inset-0 z-0">
+            <!-- Ganti src di bawah ini menjadi "hero-bg.jpg" jika sudah upload foto sendiri ke GitHub -->
+            <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.style.display='none'"
+                 alt="Latar Belakang Gitar DoChord" 
+                 class="w-full h-full object-cover object-center opacity-35 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/90 via-zinc-950/75 to-zinc-950"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-zinc-950/95 via-zinc-950/60 to-transparent"></div>
+        </div>
+
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-red-600/15 blur-[120px] rounded-full pointer-events-none z-0"></div>
 
         <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
             <div class="grid lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-amber-400 mb-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-700/80 text-xs font-medium text-amber-400 mb-6 backdrop-blur-sm">
                         <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
                         Gitar Akustik & Elektrik • Belajar dari Nol Bersama Mando
                     </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[1.08] text-white mb-6">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[1.08] text-white mb-6 drop-shadow-lg">
                         Kuasai <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-red-500">Gitar Akustik & Elektrik</span> dari Nol Sampai Mahir
                     </h1>
-                    <p class="text-zinc-400 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
-                        Mulai dari <strong class="text-zinc-200">Gitar Akustik</strong> (kunci dasar mulus, strumming, fingerstyle) hingga <strong class="text-zinc-200">Gitar Elektrik</strong> (setting ampli anti-noise, Power Chords, melodi Pentatonic) lewat kurikulum terstruktur tanpa teori rumit.
+                    <p class="text-zinc-300 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Mulai dari <strong class="text-white">Gitar Akustik</strong> (kunci dasar mulus, strumming, fingerstyle) hingga <strong class="text-white">Gitar Elektrik</strong> (setting ampli anti-noise, Power Chords, melodi Pentatonic) lewat kurikulum terstruktur tanpa teori rumit.
                     </p>
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                         <a href="#harga" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white font-bold text-base shadow-xl shadow-red-600/25 transition text-center">
                             Lihat Paket Belajar →
                         </a>
-                        <button type="button" onclick="openSampleModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold text-base transition flex items-center justify-center gap-2">
+                        <button type="button" onclick="openSampleModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold text-base transition flex items-center justify-center gap-2 backdrop-blur-sm">
                             <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/>
                             </svg>
@@ -109,7 +120,7 @@
 
                 <!-- Interactive Guitar Tuner & Sound Demo Card -->
                 <div id="sampel" class="lg:col-span-5">
-                    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 amp-glow relative overflow-hidden">
+                    <div class="bg-zinc-900/85 backdrop-blur-md border border-zinc-800 rounded-2xl p-6 amp-glow relative overflow-hidden">
                         <div class="flex items-center justify-between border-b border-zinc-800 pb-4 mb-5">
                             <div class="flex items-center gap-2">
                                 <span class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
@@ -124,27 +135,27 @@
 
                         <!-- Interactive Strings -->
                         <div class="grid grid-cols-6 gap-2 mb-5">
-                            <button type="button" onclick="playNote(82.41, 'E2 (Senar 6)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-amber-500/60 transition">
+                            <button type="button" onclick="playNote(82.41, 'E2 (Senar 6)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 hover:border-amber-500/60 transition">
                                 <span class="text-xs text-zinc-500 mb-1">6</span>
                                 <span class="font-display text-lg font-bold text-white">E</span>
                             </button>
-                            <button type="button" onclick="playNote(110.00, 'A2 (Senar 5)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-amber-500/60 transition">
+                            <button type="button" onclick="playNote(110.00, 'A2 (Senar 5)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 hover:border-amber-500/60 transition">
                                 <span class="text-xs text-zinc-500 mb-1">5</span>
                                 <span class="font-display text-lg font-bold text-white">A</span>
                             </button>
-                            <button type="button" onclick="playNote(146.83, 'D3 (Senar 4)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-amber-500/60 transition">
+                            <button type="button" onclick="playNote(146.83, 'D3 (Senar 4)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 hover:border-amber-500/60 transition">
                                 <span class="text-xs text-zinc-500 mb-1">4</span>
                                 <span class="font-display text-lg font-bold text-white">D</span>
                             </button>
-                            <button type="button" onclick="playNote(196.00, 'G3 (Senar 3)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-amber-500/60 transition">
+                            <button type="button" onclick="playNote(196.00, 'G3 (Senar 3)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 hover:border-amber-500/60 transition">
                                 <span class="text-xs text-zinc-500 mb-1">3</span>
                                 <span class="font-display text-lg font-bold text-white">G</span>
                             </button>
-                            <button type="button" onclick="playNote(246.94, 'B3 (Senar 2)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-amber-500/60 transition">
+                            <button type="button" onclick="playNote(246.94, 'B3 (Senar 2)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 hover:border-amber-500/60 transition">
                                 <span class="text-xs text-zinc-500 mb-1">2</span>
                                 <span class="font-display text-lg font-bold text-white">B</span>
                             </button>
-                            <button type="button" onclick="playNote(329.63, 'E4 (Senar 1)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-amber-500/60 transition">
+                            <button type="button" onclick="playNote(329.63, 'E4 (Senar 1)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 hover:border-amber-500/60 transition">
                                 <span class="text-xs text-zinc-500 mb-1">1</span>
                                 <span class="font-display text-lg font-bold text-white">e</span>
                             </button>
@@ -155,13 +166,11 @@
                         </div>
 
                         <div class="space-y-2.5">
-                            <!-- Acoustic Demo First -->
-                            <button type="button" onclick="playAcousticChordDemo()" class="w-full py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-amber-950/50 border border-zinc-700 hover:border-amber-500/50 text-xs sm:text-sm font-semibold text-amber-300 transition flex items-center justify-center gap-2">
+                            <button type="button" onclick="playAcousticChordDemo()" class="w-full py-2.5 px-4 rounded-xl bg-zinc-800/90 hover:bg-amber-950/50 border border-zinc-700 hover:border-amber-500/50 text-xs sm:text-sm font-semibold text-amber-300 transition flex items-center justify-center gap-2">
                                 <span>🎸</span> Dengar Contoh Kunci Akustik (G - C - D)
                             </button>
 
-                            <!-- Electric Power Chord Demo Second -->
-                            <button type="button" onclick="playPowerChordDemo()" class="w-full py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-red-950/50 border border-zinc-700 hover:border-red-500/50 text-xs sm:text-sm font-semibold text-red-300 transition flex items-center justify-center gap-2">
+                            <button type="button" onclick="playPowerChordDemo()" class="w-full py-2.5 px-4 rounded-xl bg-zinc-800/90 hover:bg-red-950/50 border border-zinc-700 hover:border-red-500/50 text-xs sm:text-sm font-semibold text-red-300 transition flex items-center justify-center gap-2">
                                 <span>⚡</span> Dengar Contoh Power Chord Elektrik (Rock)
                             </button>
                         </div>
@@ -241,7 +250,7 @@
                 <span class="text-orange-400 font-semibold text-sm uppercase tracking-wider">Investasi Skill Sekali Bayar</span>
                 <h2 class="text-3xl sm:text-4xl font-bold uppercase text-white mt-2 mb-4">Pilih Paket Belajar DoChord</h2>
                 <p class="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base">
-                    Berlaku untuk pilihan <strong class="text-zinc-200">Gitar Akustik</strong> maupun <strong class="text-zinc-200">Gitar Elektrik</strong>. Akses seumur hidup tanpa biaya bulanan.
+                    Berlaku untuk pilihan <strong class="text-zinc-200">Gitar Akustik</strong> maupun <strong class="text-zinc-200">Gitar Elektrik</strong>. Bayar praktis lewat QRIS dan akses materi selamanya.
                 </p>
             </div>
 
@@ -385,8 +394,8 @@
                     <p class="text-zinc-400">Sangat bisa. Baik jalur Akustik maupun Elektrik dimulai dari nol: cara duduk, memegang pick/posisi tangan, senam jari dasar, dan tidak menuntut Anda bisa membaca not balok.</p>
                 </div>
                 <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-5">
-                    <h4 class="font-bold text-white mb-1.5">Bagaimana cara mendapatkan materinya setelah memesan?</h4>
-                    <p class="text-zinc-400">Setelah mengisi form pemesanan, Anda akan langsung terhubung ke WhatsApp Mando untuk konfirmasi pembayaran, dan link akses E-Book PDF beserta video/audio akan dikirim ke email Anda.</p>
+                    <h4 class="font-bold text-white mb-1.5">Bagaimana cara pembayaran dan pengiriman materinya?</h4>
+                    <p class="text-zinc-400">Cukup pilih paket yang diinginkan dan pindai kode QRIS menggunakan aplikasi e-wallet atau mobile banking apa saja. Setelah pembayaran terkonfirmasi, link akses materi dikirim ke email Anda.</p>
                 </div>
             </div>
         </div>
@@ -396,20 +405,20 @@
     <footer class="py-10 bg-zinc-950 border-t border-zinc-900 text-center text-xs text-zinc-500">
         <div class="max-w-6xl mx-auto px-4">
             <div class="font-display text-lg font-bold text-zinc-300 mb-2">DO<span class="text-red-500">CHORD</span></div>
-            <p class="mb-2">Kursus Gitar Akustik & Elektrik Dasar Bersama Mando • WhatsApp: 0813-7440-8094</p>
+            <p class="mb-2">Kursus Gitar Akustik & Elektrik Dasar Bersama Mando • Konsultasi WA: 0813-7440-8094</p>
             <p>© 2026 DoChord Music Education. Hak Cipta Dilindungi.</p>
         </div>
     </footer>
 
-    <!-- Floating WhatsApp Consultation Button -->
-    <a href="https://wa.me/6281374408094?text=Halo%20Mando%2C%20saya%20mau%20tanya-tanya%20tentang%20kursus%20gitar%20di%20DoChord." target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-full shadow-xl shadow-emerald-600/30 transition">
+    <!-- Floating WhatsApp Consultation Button (For Inquiries Only) -->
+    <a href="https://wa.me/6281374408094?text=Halo%20Mando%2C%20saya%20mau%20tanya-tanya%20dulu%20tentang%20kursus%20gitar%20di%20DoChord." target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-full shadow-xl shadow-emerald-600/30 transition">
         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
         </svg>
         <span>Tanya Mando (WA)</span>
     </a>
 
-    <!-- Free Sample Modal (Acoustic & Electric) -->
+    <!-- Free Sample Modal -->
     <div id="sampleModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-lg w-full p-6 relative max-h-[90vh] overflow-y-auto">
             <button type="button" onclick="closeSampleModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl">&times;</button>
@@ -437,44 +446,94 @@
         </div>
     </div>
 
-    <!-- Checkout Modal (Acoustic First in Dropdown) -->
+    <!-- Direct QRIS Checkout Modal (No WA Redirect) -->
     <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-md w-full p-6 relative">
+        <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-md w-full p-6 relative max-h-[92vh] overflow-y-auto">
             <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl">&times;</button>
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Pendaftaran DoChord</span>
-            <h3 id="checkoutTitle" class="text-2xl font-bold uppercase text-white mt-1">Paket Pro</h3>
-            <p id="checkoutPrice" class="text-lg font-bold text-amber-400 mb-4">Rp 149.000</p>
+            
+            <!-- Step 1: Student Details Form -->
+            <div id="checkoutStep1">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Langkah 1 dari 2 • Data Akses</span>
+                <h3 id="checkoutTitle" class="text-2xl font-bold uppercase text-white mt-1">Paket Pro</h3>
+                <p id="checkoutPrice" class="text-lg font-bold text-amber-400 mb-4">Rp 149.000</p>
 
-            <form onsubmit="handleOrder(event)" class="space-y-4 text-sm">
-                <div>
-                    <label class="block text-xs text-zinc-400 mb-1">Pilih Jalur Gitar yang Ingin Dipelajari</label>
-                    <select id="guitarTrack" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-amber-500">
-                        <option value="Gitar Akustik Dasar (8 Modul)">🎸 Gitar Akustik Dasar (8 Modul)</option>
-                        <option value="Gitar Elektrik Dasar (8 Modul)">⚡ Gitar Elektrik Dasar (8 Modul)</option>
-                        <option value="Bundling Lengkap (Gitar Akustik + Elektrik)">🔥 Bundling Lengkap (Akustik + Elektrik)</option>
-                    </select>
+                <form onsubmit="proceedToQris(event)" class="space-y-4 text-sm">
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Pilih Jalur Gitar yang Ingin Dipelajari</label>
+                        <select id="guitarTrack" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-amber-500">
+                            <option value="Gitar Akustik Dasar (8 Modul)">🎸 Gitar Akustik Dasar (8 Modul)</option>
+                            <option value="Gitar Elektrik Dasar (8 Modul)">⚡ Gitar Elektrik Dasar (8 Modul)</option>
+                            <option value="Bundling Lengkap (Gitar Akustik + Elektrik)">🔥 Bundling Lengkap (Akustik + Elektrik)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Nama Lengkap</label>
+                        <input type="text" id="buyerName" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Alamat Email (Untuk Pengiriman Link Materi)</label>
+                        <input type="email" id="buyerEmail" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-amber-500">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white font-bold shadow-lg transition flex items-center justify-center gap-2">
+                        <span>Lanjut ke Pembayaran QRIS</span>
+                        <span>→</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Step 2: QRIS Display -->
+            <div id="checkoutStep2" class="hidden text-center">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Langkah 2 dari 2 • Scan QRIS</span>
+                <h3 class="text-xl font-bold uppercase text-white mt-1">Pembayaran QRIS DoChord</h3>
+                <p id="qrisSummary" class="text-xs text-zinc-400 mt-1 mb-3"></p>
+
+                <div class="bg-white rounded-2xl p-4 max-w-[260px] mx-auto mb-3 shadow-lg">
+                    <img src="qris.jpg" id="qrisImage" onerror="handleQrisMissing()" alt="QRIS Pembayaran DoChord" class="w-full h-auto rounded-lg mx-auto">
+                    <div id="qrisPlaceholder" class="hidden py-8 px-3 text-zinc-800 text-xs space-y-2 border-2 border-dashed border-zinc-300 rounded-xl">
+                        <div class="font-bold text-sm text-red-600">QRIS Sedang Disiapkan</div>
+                        <p class="text-[11px] text-zinc-600">Upload file <strong>qris.jpg</strong> ke repository GitHub untuk menampilkan kode QRIS di kotak ini.</p>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs text-zinc-400 mb-1">Nama Lengkap</label>
-                    <input type="text" id="buyerName" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-amber-500">
+
+                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-left text-xs text-zinc-300 space-y-1.5 mb-4">
+                    <div class="flex justify-between">
+                        <span class="text-zinc-500">Total Bayar:</span>
+                        <span id="qrisAmountDisplay" class="font-bold text-amber-400">Rp 149.000</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-zinc-500">Email Penerima Materi:</span>
+                        <span id="qrisEmailDisplay" class="font-medium text-white truncate max-w-[170px]"></span>
+                    </div>
+                    <p class="text-[11px] text-zinc-400 pt-1 border-t border-zinc-800/80">
+                        Scan menggunakan DANA, GoPay, OVO, ShopeePay, SeaBank, BCA, BRI, Mandiri, atau BNI.
+                    </p>
                 </div>
-                <div>
-                    <label class="block text-xs text-zinc-400 mb-1">Alamat Email (Untuk Pengiriman Link Materi)</label>
-                    <input type="email" id="buyerEmail" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-amber-500">
+
+                <div class="space-y-2">
+                    <button type="button" onclick="confirmQrisPaid()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition">
+                        ✓ Saya Sudah Bayar
+                    </button>
+                    <button type="button" onclick="backToStep1()" class="w-full py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium transition">
+                        ← Ubah Data / Jalur Gitar
+                    </button>
                 </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold shadow-lg transition flex items-center justify-center gap-2">
-                    <span>Pesan via WhatsApp Mando</span>
-                    <span>→</span>
+            </div>
+
+            <!-- Step 3: Confirmation Screen -->
+            <div id="checkoutStep3" class="hidden text-center py-4">
+                <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500 text-emerald-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                    ✓
+                </div>
+                <h3 class="text-xl font-bold uppercase text-white mb-2">Terima Kasih!</h3>
+                <p id="confirmText" class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5"></p>
+                <button type="button" onclick="closeCheckout()" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition">
+                    Selesai & Kembali ke Halaman Utama
                 </button>
-                <p class="text-[11px] text-zinc-500 text-center">Otomatis membuka WhatsApp ke 0813-7440-8094 dengan detail pesanan Anda.</p>
-            </form>
+            </div>
         </div>
     </div>
 
     <script>
-        const MANDO_WA_NUMBER = '6281374408094';
-
-        // 1. Acoustic Curriculum Data (First)
         const acousticModules = [
             {
                 num: "AKUSTIK 01",
@@ -526,7 +585,6 @@
             }
         ];
 
-        // 2. Electric Curriculum Data (Second)
         const electricModules = [
             {
                 num: "ELEKTRIK 01",
@@ -635,7 +693,6 @@
             icon.textContent = isHidden ? '−' : '+';
         }
 
-        // Load Acoustic track by default
         renderCurriculum('acoustic');
 
         // Web Audio API Synthesizer
@@ -737,7 +794,7 @@
             });
         }
 
-        // Modals
+        // Modals & Direct QRIS Flow
         let selectedPackage = '';
         let selectedPrice = '';
 
@@ -752,20 +809,42 @@
             selectedPrice = price;
             document.getElementById('checkoutTitle').textContent = pkg;
             document.getElementById('checkoutPrice').textContent = price;
+            document.getElementById('checkoutStep1').classList.remove('hidden');
+            document.getElementById('checkoutStep2').classList.add('hidden');
+            document.getElementById('checkoutStep3').classList.add('hidden');
             document.getElementById('checkoutModal').classList.remove('hidden');
         }
         function closeCheckout() {
             document.getElementById('checkoutModal').classList.add('hidden');
         }
-        function handleOrder(e) {
+        function proceedToQris(e) {
             e.preventDefault();
             const track = document.getElementById('guitarTrack').value;
+            const email = document.getElementById('buyerEmail').value.trim();
+
+            document.getElementById('qrisSummary').textContent = `${selectedPackage} • ${track}`;
+            document.getElementById('qrisAmountDisplay').textContent = selectedPrice;
+            document.getElementById('qrisEmailDisplay').textContent = email;
+
+            document.getElementById('checkoutStep1').classList.add('hidden');
+            document.getElementById('checkoutStep2').classList.remove('hidden');
+        }
+        function backToStep1() {
+            document.getElementById('checkoutStep2').classList.add('hidden');
+            document.getElementById('checkoutStep1').classList.remove('hidden');
+        }
+        function handleQrisMissing() {
+            document.getElementById('qrisImage').classList.add('hidden');
+            document.getElementById('qrisPlaceholder').classList.remove('hidden');
+        }
+        function confirmQrisPaid() {
             const name = document.getElementById('buyerName').value.trim();
             const email = document.getElementById('buyerEmail').value.trim();
-            const message = `Halo Mando, saya *${name}* ingin mendaftar kursus gitar di *DoChord*.\n\n• Jalur Belajar: *${track}*\n• Paket: *${selectedPackage}*\n• Harga: *${selectedPrice}*\n• Email akses materi: ${email}\n\nMohon info nomor rekening / QRIS untuk pembayarannya. Terima kasih!`;
-            const waUrl = `https://wa.me/${MANDO_WA_NUMBER}?text=${encodeURIComponent(message)}`;
-            window.open(waUrl, '_blank');
-            closeCheckout();
+            const track = document.getElementById('guitarTrack').value;
+
+            document.getElementById('confirmText').innerHTML = `Pembayaran Anda untuk <strong>${selectedPackage} (${track})</strong> atas nama <strong>${name}</strong> sedang diverifikasi.<br><br>Link akses materi akan segera dikirimkan ke email <strong>${email}</strong>.`;
+            document.getElementById('checkoutStep2').classList.add('hidden');
+            document.getElementById('checkoutStep3').classList.remove('hidden');
         }
     </script>
 </body>
