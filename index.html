@@ -3,171 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DoChord — Kursus Gitar Akustik & Elektrik Dasar Bersama Mando</title>
+    <title>DoChord — Kelas Gitar Akustik & Elektrik Bareng Mando</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #09090b;
-            color: #fafafa;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #111110;
+            color: #f5f5f4;
         }
-        h1, h2, h3, .font-display {
-            font-family: 'Oswald', sans-serif;
-            letter-spacing: 0.02em;
+        .font-serif-title {
+            font-family: 'DM Serif Display', serif;
         }
-        .amp-glow {
-            box-shadow: 0 0 40px -10px rgba(239, 68, 68, 0.35);
+        .card-subtle {
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
-        .card-hover {
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-4px);
-            border-color: rgba(239, 68, 68, 0.5);
-            box-shadow: 0 12px 30px -10px rgba(239, 68, 68, 0.2);
+        .card-subtle:hover {
+            transform: translateY(-3px);
+            border-color: #d97706;
         }
         .string-btn:active {
             transform: scale(0.95);
         }
     </style>
 </head>
-<body class="antialiased selection:bg-red-600 selection:text-white">
+<body class="antialiased selection:bg-amber-500 selection:text-stone-950">
 
     <!-- Navbar -->
-    <nav class="fixed top-0 w-full z-50 bg-zinc-950/85 backdrop-blur-md border-b border-zinc-800/80">
+    <nav class="fixed top-0 w-full z-50 bg-stone-950/90 backdrop-blur-md border-b border-stone-800">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="#" class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-red-600 to-orange-600 flex items-center justify-center shadow-lg shadow-red-600/30">
-                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
-                    </svg>
-                </div>
-                <span class="font-display text-2xl font-bold tracking-wider text-white">DO<span class="text-red-500">CHORD</span></span>
+                <span class="w-8 h-8 rounded-lg bg-amber-500 text-stone-950 font-extrabold flex items-center justify-center text-sm tracking-tighter">DC</span>
+                <span class="text-xl font-extrabold tracking-tight text-stone-100">DoChord<span class="text-amber-500">.</span></span>
             </a>
 
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
-                <a href="#mentor" class="hover:text-white transition">Mentor</a>
-                <a href="#kurikulum" class="hover:text-white transition">Kurikulum</a>
-                <a href="#sampel" class="hover:text-white transition">Coba Tuner</a>
-                <a href="#harga" class="hover:text-white transition">Paket Belajar</a>
-                <a href="#faq" class="hover:text-white transition">FAQ</a>
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-300">
+                <a href="#tentang" class="hover:text-amber-400 transition">Tentang Mando</a>
+                <a href="#materi" class="hover:text-amber-400 transition">Materi Belajar</a>
+                <a href="#tuner" class="hover:text-amber-400 transition">Tuner Gitar</a>
+                <a href="#paket" class="hover:text-amber-400 transition">Biaya Kelas</a>
+                <a href="#tanya" class="hover:text-amber-400 transition">Tanya Jawab</a>
             </div>
 
-            <a href="#harga" class="bg-red-600 hover:bg-red-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-lg shadow-red-600/20">
-                Mulai Belajar
+            <a href="#paket" class="bg-amber-500 hover:bg-amber-400 text-stone-950 text-sm font-bold px-4 py-2 rounded-lg transition">
+                Gabung Kelas
             </a>
         </div>
     </nav>
 
-    <!-- Hero Section with Clear Background Photo -->
+    <!-- Hero Section with Natural Studio Lighting -->
     <section class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
         <!-- Background Photo Layer -->
-     <div class="absolute inset-0 z-0">
-         <img src="hero-bg.jpg" 
-              alt="Latar Belakang Gitar DoChord" 
-              class="w-full h-full object-cover object-center opacity-80 brightness-110">
-         <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/70 via-zinc-950/35 to-zinc-950"></div>
-         <div class="absolute inset-0 bg-gradient-to-r from-zinc-950/85 via-zinc-950/30 to-transparent"></div>
-     </div>
+        <div class="absolute inset-0 z-0">
+            <img src="hero-bg.jpg" 
+                 alt="Suasana Latihan Gitar DoChord" 
+                 class="w-full h-full object-cover object-center opacity-80 brightness-110">
+            <div class="absolute inset-0 bg-gradient-to-b from-stone-950/75 via-stone-950/40 to-[#111110]"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-stone-950/90 via-stone-950/45 to-transparent"></div>
+        </div>
 
         <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
             <div class="grid lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-950/85 border border-zinc-700 text-xs font-medium text-amber-400 mb-6 backdrop-blur-sm">
-                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                        Gitar Akustik & Elektrik • Belajar dari Nol Bersama Mando
-                    </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[1.08] text-white mb-6 drop-shadow-md">
-                        Kuasai <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-red-500">Gitar Akustik & Elektrik</span> dari Nol Sampai Mahir
-                    </h1>
-                    <p class="text-zinc-200 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0 drop-shadow">
-                        Mulai dari <strong class="text-white">Gitar Akustik</strong> (kunci dasar mulus, strumming, fingerstyle) hingga <strong class="text-white">Gitar Elektrik</strong> (setting ampli anti-noise, Power Chords, melodi Pentatonic) lewat kurikulum terstruktur tanpa teori rumit.
+                    <p class="inline-block text-xs sm:text-sm font-semibold text-amber-400 bg-stone-950/80 border border-stone-700/80 px-3.5 py-1.5 rounded-full mb-5">
+                        Kelas Gitar Akustik & Elektrik • Dibimbing Mando
                     </p>
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#harga" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white font-bold text-base shadow-xl shadow-red-600/30 transition text-center">
-                            Lihat Paket Belajar →
+                    <h1 class="font-serif-title text-4xl sm:text-5xl lg:text-[56px] leading-[1.12] text-stone-50 mb-6 drop-shadow">
+                        Belajar Gitar dari Nol, Pelan-Pelan Sampai Enak Didengar.
+                    </h1>
+                    <p class="text-stone-200 text-base sm:text-lg leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+                        Punya gitar akustik nganggur di kamar atau baru beli gitar elektrik? Di sini kamu belajar step-by-step mulai dari <strong class="text-white">Gitar Akustik</strong> (kunci dasar mulus, genjrengan, petikan) lanjut ke <strong class="text-white">Gitar Elektrik</strong>—tanpa pusing baca not balok.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#paket" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm sm:text-base transition text-center">
+                            Lihat Pilihan Kelas
                         </a>
-                        <button type="button" onclick="openSampleModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-zinc-950/85 hover:bg-zinc-900 border border-zinc-700 text-zinc-100 font-semibold text-base transition flex items-center justify-center gap-2 backdrop-blur-sm">
-                            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/>
-                            </svg>
-                            Coba Materi Gratis
+                        <button type="button" onclick="openSampleModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-stone-950/85 hover:bg-stone-900 border border-stone-700 text-stone-100 font-semibold text-sm sm:text-base transition">
+                            Baca Tips Gratis Dulu
                         </button>
                     </div>
 
-                    <div class="mt-10 pt-8 border-t border-zinc-700/70 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+                    <div class="mt-10 pt-7 border-t border-stone-700/70 flex flex-wrap justify-center lg:justify-start gap-8 text-left">
                         <div>
-                            <div class="font-display text-2xl sm:text-3xl font-bold text-white">2 Jalur</div>
-                            <div class="text-xs text-zinc-300">Akustik & Elektrik</div>
+                            <div class="text-xl font-extrabold text-white">Akustik & Elektrik</div>
+                            <div class="text-xs text-stone-300">2 jalur terpisah sesuai gitarmu</div>
                         </div>
                         <div>
-                            <div class="font-display text-2xl sm:text-3xl font-bold text-white">16 Modul</div>
-                            <div class="text-xs text-zinc-300">Terstruktur dari Nol</div>
+                            <div class="text-xl font-extrabold text-white">16 Modul Praktis</div>
+                            <div class="text-xs text-stone-300">Urut dari cara pegang gitar</div>
                         </div>
                         <div>
-                            <div class="font-display text-2xl sm:text-3xl font-bold text-white">100%</div>
-                            <div class="text-xs text-zinc-300">Praktis Tanpa Not Balok</div>
+                            <div class="text-xl font-extrabold text-white">Akses Selamanya</div>
+                            <div class="text-xs text-stone-300">Belajar santai kapan saja</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Interactive Guitar Tuner & Sound Demo Card -->
-                <div id="sampel" class="lg:col-span-5">
-                    <div class="bg-zinc-950/80 backdrop-blur-md border border-zinc-800 rounded-2xl p-6 amp-glow relative overflow-hidden">
-                        <div class="flex items-center justify-between border-b border-zinc-800 pb-4 mb-5">
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
-                                <span class="text-xs font-bold tracking-widest uppercase text-zinc-300">DoChord Digital Tuner</span>
-                            </div>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono">E-A-D-G-B-E</span>
+                <!-- Digital Tuner Card -->
+                <div id="tuner" class="lg:col-span-5">
+                    <div class="bg-stone-950/85 backdrop-blur-md border border-stone-800 rounded-2xl p-6 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-stone-800 pb-3.5 mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Stem Gitar (Standard Tuning)</span>
+                            <span class="text-xs text-stone-400 font-mono">E A D G B E</span>
                         </div>
 
-                        <p class="text-xs text-zinc-300 mb-4">
-                            Klik senar di bawah ini untuk mendengar nada standar tuning gitar (berlaku untuk <span class="text-amber-400 font-medium">Akustik</span> & <span class="text-red-400 font-medium">Elektrik</span>):
+                        <p class="text-xs text-stone-300 mb-4 leading-relaxed">
+                            Sebelum latihan, pastikan gitar sudah sesuai nada. Ketuk tombol senar di bawah untuk menyamakan bunyinya:
                         </p>
 
-                        <!-- Interactive Strings -->
-                        <div class="grid grid-cols-6 gap-2 mb-5">
-                            <button type="button" onclick="playNote(82.41, 'E2 (Senar 6)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-500/60 transition">
-                                <span class="text-xs text-zinc-500 mb-1">6</span>
-                                <span class="font-display text-lg font-bold text-white">E</span>
+                        <div class="grid grid-cols-6 gap-2 mb-4">
+                            <button type="button" onclick="playNote(82.41, 'Senar 6 (E rendah)')" class="string-btn flex flex-col items-center py-2.5 rounded-xl bg-stone-900 border border-stone-800 hover:border-amber-500 transition">
+                                <span class="text-[11px] text-stone-500">6</span>
+                                <span class="text-base font-extrabold text-white">E</span>
                             </button>
-                            <button type="button" onclick="playNote(110.00, 'A2 (Senar 5)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-500/60 transition">
-                                <span class="text-xs text-zinc-500 mb-1">5</span>
-                                <span class="font-display text-lg font-bold text-white">A</span>
+                            <button type="button" onclick="playNote(110.00, 'Senar 5 (A)')" class="string-btn flex flex-col items-center py-2.5 rounded-xl bg-stone-900 border border-stone-800 hover:border-amber-500 transition">
+                                <span class="text-[11px] text-stone-500">5</span>
+                                <span class="text-base font-extrabold text-white">A</span>
                             </button>
-                            <button type="button" onclick="playNote(146.83, 'D3 (Senar 4)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-500/60 transition">
-                                <span class="text-xs text-zinc-500 mb-1">4</span>
-                                <span class="font-display text-lg font-bold text-white">D</span>
+                            <button type="button" onclick="playNote(146.83, 'Senar 4 (D)')" class="string-btn flex flex-col items-center py-2.5 rounded-xl bg-stone-900 border border-stone-800 hover:border-amber-500 transition">
+                                <span class="text-[11px] text-stone-500">4</span>
+                                <span class="text-base font-extrabold text-white">D</span>
                             </button>
-                            <button type="button" onclick="playNote(196.00, 'G3 (Senar 3)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-500/60 transition">
-                                <span class="text-xs text-zinc-500 mb-1">3</span>
-                                <span class="font-display text-lg font-bold text-white">G</span>
+                            <button type="button" onclick="playNote(196.00, 'Senar 3 (G)')" class="string-btn flex flex-col items-center py-2.5 rounded-xl bg-stone-900 border border-stone-800 hover:border-amber-500 transition">
+                                <span class="text-[11px] text-stone-500">3</span>
+                                <span class="text-base font-extrabold text-white">G</span>
                             </button>
-                            <button type="button" onclick="playNote(246.94, 'B3 (Senar 2)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-500/60 transition">
-                                <span class="text-xs text-zinc-500 mb-1">2</span>
-                                <span class="font-display text-lg font-bold text-white">B</span>
+                            <button type="button" onclick="playNote(246.94, 'Senar 2 (B)')" class="string-btn flex flex-col items-center py-2.5 rounded-xl bg-stone-900 border border-stone-800 hover:border-amber-500 transition">
+                                <span class="text-[11px] text-stone-500">2</span>
+                                <span class="text-base font-extrabold text-white">B</span>
                             </button>
-                            <button type="button" onclick="playNote(329.63, 'E4 (Senar 1)')" class="string-btn flex flex-col items-center p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-500/60 transition">
-                                <span class="text-xs text-zinc-500 mb-1">1</span>
-                                <span class="font-display text-lg font-bold text-white">e</span>
+                            <button type="button" onclick="playNote(329.63, 'Senar 1 (e tinggi)')" class="string-btn flex flex-col items-center py-2.5 rounded-xl bg-stone-900 border border-stone-800 hover:border-amber-500 transition">
+                                <span class="text-[11px] text-stone-500">1</span>
+                                <span class="text-base font-extrabold text-white">e</span>
                             </button>
                         </div>
 
-                        <div id="audioStatus" class="text-center text-xs text-zinc-400 bg-zinc-900/90 border border-zinc-800/80 rounded-lg py-2 px-3 mb-4 font-mono">
-                            Status: Siap — Klik senar atau dengar demo suara
+                        <div id="audioStatus" class="text-center text-xs text-stone-400 bg-stone-900/90 border border-stone-800 rounded-lg py-2 px-3 mb-4">
+                            Klik salah satu senar untuk mendengar nada
                         </div>
 
-                        <div class="space-y-2.5">
-                            <button type="button" onclick="playAcousticChordDemo()" class="w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-amber-950/60 border border-zinc-700 hover:border-amber-500/50 text-xs sm:text-sm font-semibold text-amber-300 transition flex items-center justify-center gap-2">
-                                <span>🎸</span> Dengar Contoh Kunci Akustik (G - C - D)
+                        <div class="space-y-2">
+                            <button type="button" onclick="playAcousticChordDemo()" class="w-full py-2.5 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs font-semibold text-amber-300 transition">
+                                Dengar Bunyi Kunci Akustik (G - C - D)
                             </button>
-
-                            <button type="button" onclick="playPowerChordDemo()" class="w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-red-950/60 border border-zinc-700 hover:border-red-500/50 text-xs sm:text-sm font-semibold text-red-300 transition flex items-center justify-center gap-2">
-                                <span>⚡</span> Dengar Contoh Power Chord Elektrik (Rock)
+                            <button type="button" onclick="playPowerChordDemo()" class="w-full py-2.5 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs font-semibold text-stone-200 transition">
+                                Dengar Bunyi Power Chord Elektrik
                             </button>
                         </div>
                     </div>
@@ -176,199 +158,181 @@
         </div>
     </section>
 
-    <!-- Mentor Profile Section -->
-    <section id="mentor" class="py-16 bg-zinc-950 border-t border-zinc-900">
+    <!-- Mentor Section -->
+    <section id="tentang" class="py-16 border-t border-stone-900">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <div class="bg-zinc-900/70 border border-zinc-800 rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8">
-                <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-gradient-to-br from-amber-500 via-orange-600 to-red-600 p-1 shrink-0 shadow-xl shadow-red-600/20">
-                    <div class="w-full h-full bg-zinc-950 rounded-xl flex flex-col items-center justify-center text-center p-2">
-                        <svg class="w-12 h-12 text-amber-400 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
-                        </svg>
-                        <span class="font-display text-sm font-bold tracking-wider text-white">MANDO</span>
+            <div class="bg-stone-900/60 border border-stone-800 rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8">
+                <!-- Foto Mentor (Upload mentor.jpg ke GitHub jika ingin menampilkan foto asli) -->
+                <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-stone-800 border border-stone-700 overflow-hidden shrink-0 flex items-center justify-center">
+                    <img src="mentor.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Mando Mentor Gitar DoChord" class="w-full h-full object-cover">
+                    <div class="hidden flex-col items-center justify-center text-center p-2">
+                        <span class="font-serif-title text-3xl text-amber-400">M</span>
+                        <span class="text-xs font-bold tracking-widest text-stone-300 mt-1">MANDO</span>
                     </div>
                 </div>
                 <div class="text-center md:text-left">
-                    <div class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-3">
-                        Tentang Mentor Anda
-                    </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold uppercase text-white mb-3">
-                        Belajar Langsung Bersama <span class="text-amber-400">Mando</span>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">Pengajar DoChord</p>
+                    <h2 class="font-serif-title text-2xl sm:text-3xl text-white mb-3">
+                        Halo, Saya Mando.
                     </h2>
-                    <p class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-4">
-                        Berpengalaman aktif sebagai <strong class="text-white">Gitaris Gereja</strong> dan <strong class="text-white">Pengajar Privat Gitar Akustik & Elektrik</strong>. Kurikulum di <strong class="text-white">DoChord</strong> disusun khusus bagi pemula—baik Anda yang baru membeli gitar akustik pertama di rumah maupun yang ingin lanjut menguasai distorsi gitar elektrik.
+                    <p class="text-stone-300 text-sm sm:text-base leading-relaxed mb-4">
+                        Sehari-hari saya aktif melayani sebagai <strong class="text-white">gitaris gereja</strong> dan mengajar gitar privat untuk pemula. Saya membuat <strong class="text-white">DoChord</strong> karena sering melihat pemula menyerah di minggu pertama akibat jari sakit, kunci sember, atau bingung mencari urutan latihan yang pas. Di sini materinya saya susun urut dan langsung bisa dipakai mengiringi lagu.
                     </p>
-                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs text-zinc-400">
-                        <span class="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800">🎸 Spesialis Pemula dari Nol</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800">⛪ Pengalaman Live & Ibadah</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800">💬 Konsultasi Langsung via WA</span>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-xs text-stone-400">
+                        <span class="px-3 py-1.5 rounded-lg bg-stone-950 border border-stone-800">Gitaris Gereja & Ibadah</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-stone-950 border border-stone-800">Pengajar Gitar Pemula</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-stone-950 border border-stone-800">Tanya Jawab Langsung via WA</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Curriculum Section with Acoustic First & Electric Second Tabs -->
-    <section id="kurikulum" class="py-20 bg-zinc-950 border-t border-zinc-900">
+    <!-- Curriculum Section (Acoustic First, Electric Second) -->
+    <section id="materi" class="py-20 border-t border-stone-900">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
             <div class="text-center mb-10">
-                <span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Peta Belajar Terstruktur</span>
-                <h2 class="text-3xl sm:text-4xl font-bold uppercase text-white mt-2 mb-4">Pilih Jalur Kurikulum Anda</h2>
-                <p class="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base">
-                    Punya gitar akustik di rumah? Mulai dari Jalur Akustik. Punya gitar elektrik? Pilih Jalur Elektrik. Keduanya disusun step-by-step dari nol.
+                <p class="text-amber-400 font-semibold text-xs uppercase tracking-wider">Susunan Materi</p>
+                <h2 class="font-serif-title text-3xl sm:text-4xl text-white mt-2 mb-3">Pilih Jenis Gitar yang Kamu Punya</h2>
+                <p class="text-stone-400 max-w-xl mx-auto text-sm sm:text-base">
+                    Kalau di rumah baru ada gitar akustik, mulai dari Jalur Akustik dulu. Kalau sudah punya gitar elektrik, silakan cek Jalur Elektrik.
                 </p>
             </div>
 
-            <!-- Track Switcher Buttons (Acoustic First, Electric Second) -->
-            <div class="grid grid-cols-2 gap-3 max-w-lg mx-auto mb-10 p-1.5 bg-zinc-900 border border-zinc-800 rounded-2xl">
-                <button type="button" id="tabAcoustic" onclick="switchTrack('acoustic')" class="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-orange-600 text-zinc-950 shadow-lg">
-                    <span>🎸</span> Gitar Akustik (8 Modul)
+            <!-- Track Switcher -->
+            <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto mb-8 p-1.5 bg-stone-900 border border-stone-800 rounded-xl">
+                <button type="button" id="tabAcoustic" onclick="switchTrack('acoustic')" class="py-2.5 px-4 rounded-lg font-bold text-xs sm:text-sm transition bg-amber-500 text-stone-950">
+                    Gitar Akustik (8 Modul)
                 </button>
-                <button type="button" id="tabElectric" onclick="switchTrack('electric')" class="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 text-zinc-400 hover:text-white">
-                    <span>⚡</span> Gitar Elektrik (8 Modul)
+                <button type="button" id="tabElectric" onclick="switchTrack('electric')" class="py-2.5 px-4 rounded-lg font-bold text-xs sm:text-sm transition text-stone-400 hover:text-white">
+                    Gitar Elektrik (8 Modul)
                 </button>
             </div>
 
-            <div id="trackSubtitle" class="text-center text-xs sm:text-sm text-amber-400 font-medium mb-5">
-                Menampilkan Kurikulum Gitar Akustik Dasar — Cocok untuk pemula dengan gitar akustik standar di rumah.
+            <div id="trackSubtitle" class="text-center text-xs sm:text-sm text-amber-400/90 mb-5">
+                Kurikulum Gitar Akustik — Cocok untuk pemula dengan gitar akustik standar (senar steel maupun nylon).
             </div>
 
-            <div class="space-y-3" id="curriculumAccordion">
+            <div class="space-y-2.5" id="curriculumAccordion">
                 <!-- Modules injected by JS -->
             </div>
         </div>
     </section>
 
     <!-- Pricing Section -->
-    <section id="harga" class="py-20 bg-gradient-to-b from-zinc-950 via-zinc-900/50 to-zinc-950 border-t border-zinc-900">
+    <section id="paket" class="py-20 bg-stone-950/60 border-t border-stone-900">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="text-center mb-14">
-                <span class="text-orange-400 font-semibold text-sm uppercase tracking-wider">Investasi Skill Sekali Bayar</span>
-                <h2 class="text-3xl sm:text-4xl font-bold uppercase text-white mt-2 mb-4">Pilih Paket Belajar DoChord</h2>
-                <p class="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base">
-                    Berlaku untuk pilihan <strong class="text-zinc-200">Gitar Akustik</strong> maupun <strong class="text-zinc-200">Gitar Elektrik</strong>. Bayar praktis lewat QRIS dan akses materi selamanya.
+                <p class="text-amber-400 font-semibold text-xs uppercase tracking-wider">Pilihan Paket</p>
+                <h2 class="font-serif-title text-3xl sm:text-4xl text-white mt-2 mb-3">Biaya Belajar Sekali Bayar</h2>
+                <p class="text-stone-400 max-w-xl mx-auto text-sm sm:text-base">
+                    Tidak ada biaya langganan bulanan. Pilih paket sesuai kebutuhan belajarmu, bayar lewat QRIS, dan materi jadi milikmu selamanya.
                 </p>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8 items-stretch">
+            <div class="grid md:grid-cols-3 gap-7 items-stretch">
                 <!-- Paket Starter -->
-                <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-7 flex flex-col card-hover">
+                <div class="bg-stone-900/70 border border-stone-800 rounded-2xl p-7 flex flex-col card-subtle">
                     <div class="mb-5">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Mandiri</span>
-                        <h3 class="text-2xl font-bold uppercase text-white mt-1">Paket Starter</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Cocok untuk yang suka belajar lewat E-Book & diagram kunci.</p>
+                        <span class="text-xs font-medium text-stone-400">Belajar Mandiri</span>
+                        <h3 class="text-xl font-bold text-white mt-1">Paket Starter</h3>
+                        <p class="text-xs text-stone-400 mt-1">Pas buat kamu yang nyaman belajar baca panduan dan diagram kunci.</p>
                     </div>
-                    <div class="mb-6 pb-6 border-b border-zinc-800">
-                        <div class="text-xs text-zinc-500 line-through">Rp 129.000</div>
-                        <div class="flex items-baseline gap-1">
-                            <span class="font-display text-4xl font-bold text-white">Rp 69.000</span>
-                            <span class="text-xs text-zinc-400">/ selamanya</span>
+                    <div class="mb-6 pb-6 border-b border-stone-800">
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="text-3xl font-extrabold text-white">Rp 69.000</span>
+                            <span class="text-xs text-stone-400">sekali bayar</span>
                         </div>
                     </div>
-                    <ul class="space-y-3 text-sm text-zinc-300 mb-8 flex-1">
+                    <ul class="space-y-3 text-sm text-stone-300 mb-8 flex-1">
                         <li class="flex items-start gap-2.5">
-                            <span class="text-emerald-400 font-bold">✓</span>
-                            <span>E-Book Panduan Lengkap PDF (Modul 1–8 sesuai jalur pilihan)</span>
+                            <span class="text-amber-400 font-bold">•</span>
+                            <span>E-Book Panduan PDF Lengkap (Modul 1–8 sesuai jalur pilihan)</span>
                         </li>
                         <li class="flex items-start gap-2.5">
-                            <span class="text-emerald-400 font-bold">✓</span>
-                            <span>Diagram Kunci Lengkap & File Guitar TAB</span>
+                            <span class="text-amber-400 font-bold">•</span>
+                            <span>Gambar Diagram Kunci & File Guitar TAB</span>
                         </li>
                         <li class="flex items-start gap-2.5">
-                            <span class="text-emerald-400 font-bold">✓</span>
+                            <span class="text-amber-400 font-bold">•</span>
                             <span>5 Audio Latihan / Backing Track MP3</span>
                         </li>
-                        <li class="flex items-start gap-2.5 text-zinc-500">
-                            <span>✕</span>
-                            <span>Video Tutorial HD Step-by-Step</span>
-                        </li>
-                        <li class="flex items-start gap-2.5 text-zinc-500">
-                            <span>✕</span>
-                            <span>Grup Diskusi & Koreksi Mentor</span>
-                        </li>
                     </ul>
-                    <button type="button" onclick="openCheckout('Paket Starter', 'Rp 69.000')" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition">
-                        Pilih Paket Starter
+                    <button type="button" onclick="openCheckout('Paket Starter', 'Rp 69.000')" class="w-full py-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-white font-semibold text-sm transition">
+                        Daftar Paket Starter
                     </button>
                 </div>
 
-                <!-- Paket Pro (Best Seller) -->
-                <div class="bg-zinc-900 border-2 border-red-500 rounded-2xl p-7 flex flex-col relative amp-glow card-hover">
-                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 text-white text-[11px] font-bold uppercase tracking-widest px-4 py-1 rounded-full shadow-lg">
-                        Paling Diminati • Best Seller
+                <!-- Paket Pro -->
+                <div class="bg-stone-900 border-2 border-amber-500 rounded-2xl p-7 flex flex-col relative card-subtle">
+                    <div class="inline-block self-start bg-amber-500 text-stone-950 text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-md mb-3">
+                        Paling Banyak Dipilih
                     </div>
                     <div class="mb-5">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Rekomendasi Pemula</span>
-                        <h3 class="text-2xl font-bold uppercase text-white mt-1">Paket Pro</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Panduan visual lengkap agar posisi jari langsung benar.</p>
+                        <h3 class="text-xl font-bold text-white">Paket Pro (E-Book + Video)</h3>
+                        <p class="text-xs text-stone-400 mt-1">Lebih mudah diikuti karena ada contoh gerakan tangan secara langsung.</p>
                     </div>
-                    <div class="mb-6 pb-6 border-b border-zinc-800">
-                        <div class="text-xs text-zinc-500 line-through">Rp 299.000</div>
-                        <div class="flex items-baseline gap-1">
-                            <span class="font-display text-4xl font-bold text-white">Rp 149.000</span>
-                            <span class="text-xs text-zinc-400">/ selamanya</span>
+                    <div class="mb-6 pb-6 border-b border-stone-800">
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="text-3xl font-extrabold text-white">Rp 149.000</span>
+                            <span class="text-xs text-stone-400">sekali bayar</span>
                         </div>
                     </div>
-                    <ul class="space-y-3 text-sm text-zinc-200 mb-8 flex-1">
+                    <ul class="space-y-3 text-sm text-stone-200 mb-8 flex-1">
                         <li class="flex items-start gap-2.5">
-                            <span class="text-amber-400 font-bold">✓</span>
-                            <span><strong>Semua Materi Paket Starter</strong> (E-Book & TAB)</span>
+                            <span class="text-amber-400 font-bold">•</span>
+                            <span><strong>Semua isi Paket Starter</strong> (E-Book PDF & TAB)</span>
                         </li>
                         <li class="flex items-start gap-2.5">
-                            <span class="text-amber-400 font-bold">✓</span>
-                            <span><strong>20+ Video Tutorial HD</strong> (Close-up posisi jari & irama genjrengan/petikan)</span>
+                            <span class="text-amber-400 font-bold">•</span>
+                            <span><strong>20+ Video Tutorial HD</strong> (Close-up posisi jari & irama genjrengan)</span>
                         </li>
                         <li class="flex items-start gap-2.5">
-                            <span class="text-amber-400 font-bold">✓</span>
-                            <span><strong>15 Backing Track MP3</strong> (Tempo lambat 75% & normal 100%)</span>
+                            <span class="text-amber-400 font-bold">•</span>
+                            <span><strong>15 Backing Track MP3</strong> (Tempo lambat & tempo asli)</span>
                         </li>
                         <li class="flex items-start gap-2.5">
-                            <span class="text-amber-400 font-bold">✓</span>
-                            <span>Akses Grup Diskusi Siswa DoChord</span>
-                        </li>
-                        <li class="flex items-start gap-2.5 text-zinc-500">
-                            <span>✕</span>
-                            <span>Private Video Call & Koreksi Permainan</span>
+                            <span class="text-amber-400 font-bold">•</span>
+                            <span>Masuk grup diskusi siswa DoChord</span>
                         </li>
                     </ul>
-                    <button type="button" onclick="openCheckout('Paket Pro (Best Seller)', 'Rp 149.000')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white font-bold text-sm shadow-lg shadow-red-600/30 transition">
-                        Ambil Paket Pro Sekarang →
+                    <button type="button" onclick="openCheckout('Paket Pro (E-Book + Video)', 'Rp 149.000')" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm transition">
+                        Daftar Paket Pro
                     </button>
                 </div>
 
                 <!-- Paket VIP -->
-                <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-7 flex flex-col card-hover">
+                <div class="bg-stone-900/70 border border-stone-800 rounded-2xl p-7 flex flex-col card-subtle">
                     <div class="mb-5">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Intensif</span>
-                        <h3 class="text-2xl font-bold uppercase text-white mt-1">Paket VIP Mentoring</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Bimbingan privat langsung bersama Mando via Video Call.</p>
+                        <span class="text-xs font-medium text-amber-400">Bimbingan Privat</span>
+                        <h3 class="text-xl font-bold text-white mt-1">Paket VIP Mentoring</h3>
+                        <p class="text-xs text-stone-400 mt-1">Belajar langsung tatap muka online bareng Mando.</p>
                     </div>
-                    <div class="mb-6 pb-6 border-b border-zinc-800">
-                        <div class="text-xs text-zinc-500 line-through">Rp 599.000</div>
-                        <div class="flex items-baseline gap-1">
-                            <span class="font-display text-4xl font-bold text-white">Rp 349.000</span>
-                            <span class="text-xs text-zinc-400">/ selamanya</span>
+                    <div class="mb-6 pb-6 border-b border-stone-800">
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="text-3xl font-extrabold text-white">Rp 349.000</span>
+                            <span class="text-xs text-stone-400">sekali bayar</span>
                         </div>
                     </div>
-                    <ul class="space-y-3 text-sm text-zinc-300 mb-8 flex-1">
+                    <ul class="space-y-3 text-sm text-stone-300 mb-8 flex-1">
                         <li class="flex items-start gap-2.5">
-                            <span class="text-amber-400 font-bold">✓</span>
-                            <span><strong>Semua Materi Paket Pro</strong></span>
+                            <span class="text-amber-400 font-bold">•</span>
+                            <span><strong>Semua isi Paket Pro</strong></span>
                         </li>
                         <li class="flex items-start gap-2.5">
-                            <span class="text-amber-400 font-bold">✓</span>
+                            <span class="text-amber-400 font-bold">•</span>
                             <span><strong>2x Sesi Private Video Call</strong> (45 menit/sesi bersama Mando)</span>
                         </li>
                         <li class="flex items-start gap-2.5">
-                            <span class="text-amber-400 font-bold">✓</span>
-                            <span><strong>Review & Koreksi Video</strong> permainan gitar Anda setiap minggu</span>
+                            <span class="text-amber-400 font-bold">•</span>
+                            <span><strong>Koreksi video permainanmu</strong> setiap minggu</span>
                         </li>
                         <li class="flex items-start gap-2.5">
-                            <span class="text-amber-400 font-bold">✓</span>
-                            <span>Bonus Materi Lagu Request Pilihan Anda</span>
+                            <span class="text-amber-400 font-bold">•</span>
+                            <span>Boleh request 1 lagu favorit untuk dibedah bareng</span>
                         </li>
                     </ul>
-                    <button type="button" onclick="openCheckout('Paket VIP Mentoring', 'Rp 349.000')" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-amber-600/20 hover:border-amber-500/50 border border-zinc-700 text-amber-300 font-semibold text-sm transition">
+                    <button type="button" onclick="openCheckout('Paket VIP Mentoring', 'Rp 349.000')" class="w-full py-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-300 font-semibold text-sm transition">
                         Daftar Paket VIP
                     </button>
                 </div>
@@ -377,153 +341,152 @@
     </section>
 
     <!-- FAQ Section -->
-    <section id="faq" class="py-20 bg-zinc-950 border-t border-zinc-900">
+    <section id="tanya" class="py-20 border-t border-stone-900">
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
-            <h2 class="text-3xl font-bold uppercase text-white text-center mb-10">Pertanyaan yang Sering Diajukan</h2>
+            <h2 class="font-serif-title text-3xl text-white text-center mb-10">Hal yang Sering Ditanyakan</h2>
             <div class="space-y-4 text-sm">
-                <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-5">
-                    <h4 class="font-bold text-white mb-1.5">Saya baru punya gitar akustik di rumah, apakah sebaiknya mulai dari Akustik dulu?</h4>
-                    <p class="text-zinc-400">Betul sekali! Belajar dari Gitar Akustik akan melatih kekuatan jari dan perpindahan kunci dasar. Setelah lancar di akustik, pindah ke gitar elektrik akan terasa jauh lebih ringan dan mudah.</p>
+                <div class="bg-stone-900/60 border border-stone-800 rounded-xl p-5">
+                    <h4 class="font-bold text-white mb-1.5">Di rumah cuma ada gitar akustik, sebaiknya pilih jalur yang mana?</h4>
+                    <p class="text-stone-400 leading-relaxed">Mulai dari jalur Gitar Akustik saja. Melatih kekuatan jari dan perpindahan kunci di gitar akustik akan bikin kamu jauh lebih gampang kalau suatu saat mau pindah ke gitar elektrik.</p>
                 </div>
-                <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-5">
-                    <h4 class="font-bold text-white mb-1.5">Saya belum pernah pegang gitar sama sekali, apakah bisa mengikuti?</h4>
-                    <p class="text-zinc-400">Sangat bisa. Baik jalur Akustik maupun Elektrik dimulai dari nol: cara duduk, memegang pick/posisi tangan, senam jari dasar, dan tidak menuntut Anda bisa membaca not balok.</p>
+                <div class="bg-stone-900/60 border border-stone-800 rounded-xl p-5">
+                    <h4 class="font-bold text-white mb-1.5">Saya benar-benar nol dan belum bisa baca not balok, apa bisa ikut?</h4>
+                    <p class="text-stone-400 leading-relaxed">Bisa banget. Semua materi dijelaskan memakai gambar posisi jari dan angka fret (TAB), bukan not balok klasik.</p>
                 </div>
-                <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-5">
-                    <h4 class="font-bold text-white mb-1.5">Bagaimana cara pembayaran dan pengiriman materinya?</h4>
-                    <p class="text-zinc-400">Cukup pilih paket yang diinginkan dan pindai kode QRIS menggunakan aplikasi e-wallet atau mobile banking apa saja. Setelah pembayaran terkonfirmasi, link akses materi dikirim ke email Anda.</p>
+                <div class="bg-stone-900/60 border border-stone-800 rounded-xl p-5">
+                    <h4 class="font-bold text-white mb-1.5">Setelah bayar lewat QRIS, materinya dikirim ke mana?</h4>
+                    <p class="text-stone-400 leading-relaxed">Link akses E-Book PDF, video, dan audio latihannya akan dikirimkan ke alamat email yang kamu daftarkan saat checkout.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="py-10 bg-zinc-950 border-t border-zinc-900 text-center text-xs text-zinc-500">
+    <footer class="py-10 border-t border-stone-900 text-center text-xs text-stone-500">
         <div class="max-w-6xl mx-auto px-4">
-            <div class="font-display text-lg font-bold text-zinc-300 mb-2">DO<span class="text-red-500">CHORD</span></div>
-            <p class="mb-2">Kursus Gitar Akustik & Elektrik Dasar Bersama Mando • Konsultasi WA: 0813-7440-8094</p>
-            <p>© 2026 DoChord Music Education. Hak Cipta Dilindungi.</p>
+            <div class="text-base font-extrabold text-stone-300 mb-1.5">DoChord<span class="text-amber-500">.</span></div>
+            <p class="mb-2">Kelas Gitar Akustik & Elektrik Dasar Bareng Mando • WA Konsultasi: 0813-7440-8094</p>
+            <p>© 2026 DoChord. Hak Cipta Dilindungi.</p>
         </div>
     </footer>
 
-    <!-- Floating WhatsApp Consultation Button (For Inquiries Only) -->
-    <a href="https://wa.me/6281374408094?text=Halo%20Mando%2C%20saya%20mau%20tanya-tanya%20dulu%20tentang%20kursus%20gitar%20di%20DoChord." target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-full shadow-xl shadow-emerald-600/30 transition">
-        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+    <!-- Floating WhatsApp Consultation Button (For Questions Only) -->
+    <a href="https://wa.me/6281374408094?text=Halo%20Mando%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20kelas%20gitar%20di%20DoChord." target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-full shadow-xl transition">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
         </svg>
-        <span>Tanya Mando (WA)</span>
+        <span>Tanya Mando</span>
     </a>
 
     <!-- Free Sample Modal -->
     <div id="sampleModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-lg w-full p-6 relative max-h-[90vh] overflow-y-auto">
-            <button type="button" onclick="closeSampleModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl">&times;</button>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Preview Materi Gratis</span>
-            <h3 class="text-2xl font-bold uppercase text-white mt-1 mb-4">Tips Wajib Pemula (Akustik & Elektrik)</h3>
+        <div class="bg-stone-900 border border-stone-700 rounded-2xl max-w-lg w-full p-6 relative max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeSampleModal()" class="absolute top-4 right-4 text-stone-400 hover:text-white text-xl">&times;</button>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Catatan Kecil dari Mando</span>
+            <h3 class="font-serif-title text-2xl text-white mt-1 mb-4">2 Kebiasaan Penting Biar Permainan Bersih</h3>
             
             <div class="space-y-3 mb-5">
-                <div class="bg-zinc-950 border border-amber-500/30 rounded-xl p-4 text-xs text-zinc-300 space-y-1.5 leading-relaxed">
-                    <div class="font-bold text-amber-400 uppercase tracking-wider">🎸 Jalur Gitar Akustik — Agar Kunci Tidak Sember:</div>
-                    <p><strong class="text-white">1. Posisi Ujung Jari:</strong> Tekan senar tepat di belakang kawat fret (bukan di tengah kotak), dan tegakkan ruas ujung jari agar tidak menyenggol senar di bawahnya.</p>
-                    <p><strong class="text-white">2. Posisi Jempol Kiri:</strong> Taruh ibu jari di belakang tengah leher gitar agar jangkauan jari melebar.</p>
+                <div class="bg-stone-950 border border-stone-800 rounded-xl p-4 text-xs text-stone-300 space-y-1.5 leading-relaxed">
+                    <div class="font-bold text-amber-400">Untuk Gitar Akustik — Supaya Kunci Nggak Sember:</div>
+                    <p><strong class="text-white">1. Dekatkan jari ke kawat fret:</strong> Tekan senar tepat di sebelah kiri kawat fret besi, bukan di tengah kotak.</p>
+                    <p><strong class="text-white">2. Tegakkan ujung jari:</strong> Pastikan daging jari di bawah tidak menyentuh senar lain supaya semua senar bunyi bulat.</p>
                 </div>
 
-                <div class="bg-zinc-950 border border-red-500/30 rounded-xl p-4 text-xs text-zinc-300 space-y-1.5 leading-relaxed">
-                    <div class="font-bold text-red-400 uppercase tracking-wider">⚡ Jalur Gitar Elektrik — Setting Tone Anti-Noise:</div>
-                    <p><strong class="text-white">1. Aturan Gain Pemula:</strong> Jangan putar knob Gain/Distortion sampai angka 10. Cukup di angka <strong>5–6</strong> agar tiap senar tetap jernih dan tidak mendengung.</p>
-                    <p><strong class="text-white">2. Pickup Selector:</strong> Pakai posisi <em>Bridge</em> (bawah) untuk rock/distorsi, dan <em>Neck</em> (atas) untuk suara clean yang hangat.</p>
+                <div class="bg-stone-950 border border-stone-800 rounded-xl p-4 text-xs text-stone-300 space-y-1.5 leading-relaxed">
+                    <div class="font-bold text-amber-400">Untuk Gitar Elektrik — Supaya Distorsi Nggak Berisik:</div>
+                    <p><strong class="text-white">1. Jangan mentokkan knob Gain:</strong> Cukup atur Gain di angka <strong>5–6</strong> agar suara distorsi tetap padat dan tiap nada terdengar jelas.</p>
+                    <p><strong class="text-white">2. Pakai Pickup yang pas:</strong> Posisi bawah (Bridge) untuk main rock/distorsi, posisi atas (Neck) untuk suara clean yang lembut.</p>
                 </div>
             </div>
 
             <div class="flex justify-end gap-3">
-                <button type="button" onclick="closeSampleModal()" class="px-4 py-2 rounded-lg bg-zinc-800 text-zinc-300 text-xs font-semibold">Tutup</button>
-                <a href="#harga" onclick="closeSampleModal()" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-semibold">Lanjut ke Paket Lengkap →</a>
+                <button type="button" onclick="closeSampleModal()" class="px-4 py-2 rounded-lg bg-stone-800 text-stone-300 text-xs font-semibold">Tutup</button>
+                <a href="#paket" onclick="closeSampleModal()" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold">Lihat Pilihan Paket</a>
             </div>
         </div>
     </div>
 
-    <!-- Direct QRIS Checkout Modal (No WA Redirect) -->
+    <!-- Direct QRIS Checkout Modal -->
     <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-md w-full p-6 relative max-h-[92vh] overflow-y-auto">
-            <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl">&times;</button>
+        <div class="bg-stone-900 border border-stone-700 rounded-2xl max-w-md w-full p-6 relative max-h-[92vh] overflow-y-auto">
+            <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 text-stone-400 hover:text-white text-xl">&times;</button>
             
-            <!-- Step 1: Student Details Form -->
+            <!-- Step 1 -->
             <div id="checkoutStep1">
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Langkah 1 dari 2 • Data Akses</span>
-                <h3 id="checkoutTitle" class="text-2xl font-bold uppercase text-white mt-1">Paket Pro</h3>
-                <p id="checkoutPrice" class="text-lg font-bold text-amber-400 mb-4">Rp 149.000</p>
+                <span class="text-xs font-semibold text-amber-400">Langkah 1 dari 2</span>
+                <h3 id="checkoutTitle" class="text-xl font-bold text-white mt-1">Paket Pro</h3>
+                <p id="checkoutPrice" class="text-lg font-extrabold text-amber-400 mb-4">Rp 149.000</p>
 
                 <form onsubmit="proceedToQris(event)" class="space-y-4 text-sm">
                     <div>
-                        <label class="block text-xs text-zinc-400 mb-1">Pilih Jalur Gitar yang Ingin Dipelajari</label>
-                        <select id="guitarTrack" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-amber-500">
-                            <option value="Gitar Akustik Dasar (8 Modul)">🎸 Gitar Akustik Dasar (8 Modul)</option>
-                            <option value="Gitar Elektrik Dasar (8 Modul)">⚡ Gitar Elektrik Dasar (8 Modul)</option>
-                            <option value="Bundling Lengkap (Gitar Akustik + Elektrik)">🔥 Bundling Lengkap (Akustik + Elektrik)</option>
+                        <label class="block text-xs text-stone-400 mb-1">Pilih Jalur Gitar</label>
+                        <select id="guitarTrack" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-950 border border-stone-800 text-white focus:outline-none focus:border-amber-500">
+                            <option value="Gitar Akustik Dasar (8 Modul)">Gitar Akustik Dasar (8 Modul)</option>
+                            <option value="Gitar Elektrik Dasar (8 Modul)">Gitar Elektrik Dasar (8 Modul)</option>
+                            <option value="Bundling Lengkap (Akustik + Elektrik)">Bundling Lengkap (Akustik + Elektrik)</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs text-zinc-400 mb-1">Nama Lengkap</label>
-                        <input type="text" id="buyerName" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-amber-500">
+                        <label class="block text-xs text-stone-400 mb-1">Nama Kamu</label>
+                        <input type="text" id="buyerName" required placeholder="Masukkan nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-950 border border-stone-800 text-white focus:outline-none focus:border-amber-500">
                     </div>
                     <div>
-                        <label class="block text-xs text-zinc-400 mb-1">Alamat Email (Untuk Pengiriman Link Materi)</label>
-                        <input type="email" id="buyerEmail" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-amber-500">
+                        <label class="block text-xs text-stone-400 mb-1">Email (Untuk Kirim Link Materi)</label>
+                        <input type="email" id="buyerEmail" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-950 border border-stone-800 text-white focus:outline-none focus:border-amber-500">
                     </div>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white font-bold shadow-lg transition flex items-center justify-center gap-2">
-                        <span>Lanjut ke Pembayaran QRIS</span>
-                        <span>→</span>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold transition">
+                        Lanjut ke Pembayaran QRIS
                     </button>
                 </form>
             </div>
 
-            <!-- Step 2: QRIS Display -->
+            <!-- Step 2: QRIS -->
             <div id="checkoutStep2" class="hidden text-center">
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Langkah 2 dari 2 • Scan QRIS</span>
-                <h3 class="text-xl font-bold uppercase text-white mt-1">Pembayaran QRIS DoChord</h3>
-                <p id="qrisSummary" class="text-xs text-zinc-400 mt-1 mb-3"></p>
+                <span class="text-xs font-semibold text-amber-400">Langkah 2 dari 2</span>
+                <h3 class="text-lg font-bold text-white mt-1">Scan QRIS Pembayaran</h3>
+                <p id="qrisSummary" class="text-xs text-stone-400 mt-1 mb-3"></p>
 
-                <div class="bg-white rounded-2xl p-4 max-w-[260px] mx-auto mb-3 shadow-lg">
-                    <img src="qris.jpg" id="qrisImage" onerror="handleQrisMissing()" alt="QRIS Pembayaran DoChord" class="w-full h-auto rounded-lg mx-auto">
-                    <div id="qrisPlaceholder" class="hidden py-8 px-3 text-zinc-800 text-xs space-y-2 border-2 border-dashed border-zinc-300 rounded-xl">
-                        <div class="font-bold text-sm text-red-600">QRIS Sedang Disiapkan</div>
-                        <p class="text-[11px] text-zinc-600">Upload file <strong>qris.jpg</strong> ke repository GitHub untuk menampilkan kode QRIS di kotak ini.</p>
+                <div class="bg-white rounded-2xl p-4 max-w-[250px] mx-auto mb-3">
+                    <img src="qris.jpg" id="qrisImage" onerror="handleQrisMissing()" alt="QRIS DoChord" class="w-full h-auto rounded-lg mx-auto">
+                    <div id="qrisPlaceholder" class="hidden py-8 px-3 text-stone-800 text-xs space-y-2 border-2 border-dashed border-stone-300 rounded-xl">
+                        <div class="font-bold text-sm text-amber-700">Kode QRIS Belum Diunggah</div>
+                        <p class="text-[11px] text-stone-600">Upload file <strong>qris.jpg</strong> ke repository GitHub DoChord agar muncul di sini.</p>
                     </div>
                 </div>
 
-                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-left text-xs text-zinc-300 space-y-1.5 mb-4">
+                <div class="bg-stone-950 border border-stone-800 rounded-xl p-3 text-left text-xs text-stone-300 space-y-1.5 mb-4">
                     <div class="flex justify-between">
-                        <span class="text-zinc-500">Total Bayar:</span>
+                        <span class="text-stone-500">Nominal:</span>
                         <span id="qrisAmountDisplay" class="font-bold text-amber-400">Rp 149.000</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-zinc-500">Email Penerima Materi:</span>
+                        <span class="text-stone-500">Kirim Materi ke:</span>
                         <span id="qrisEmailDisplay" class="font-medium text-white truncate max-w-[170px]"></span>
                     </div>
-                    <p class="text-[11px] text-zinc-400 pt-1 border-t border-zinc-800/80">
-                        Scan menggunakan DANA, GoPay, OVO, ShopeePay, SeaBank, BCA, BRI, Mandiri, atau BNI.
+                    <p class="text-[11px] text-stone-400 pt-1 border-t border-stone-800">
+                        Bisa bayar lewat DANA, GoPay, OVO, ShopeePay, SeaBank, BCA, BRI, Mandiri, dan BNI.
                     </p>
                 </div>
 
                 <div class="space-y-2">
-                    <button type="button" onclick="confirmQrisPaid()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition">
-                        ✓ Saya Sudah Bayar
+                    <button type="button" onclick="confirmQrisPaid()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+                        Saya Sudah Transfer
                     </button>
-                    <button type="button" onclick="backToStep1()" class="w-full py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium transition">
-                        ← Ubah Data / Jalur Gitar
+                    <button type="button" onclick="backToStep1()" class="w-full py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-medium transition">
+                        Kembali Ubah Data
                     </button>
                 </div>
             </div>
 
-            <!-- Step 3: Confirmation Screen -->
+            <!-- Step 3: Confirmation -->
             <div id="checkoutStep3" class="hidden text-center py-4">
-                <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500 text-emerald-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                <div class="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500 text-emerald-400 flex items-center justify-center text-xl mx-auto mb-3">
                     ✓
                 </div>
-                <h3 class="text-xl font-bold uppercase text-white mb-2">Terima Kasih!</h3>
-                <p id="confirmText" class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5"></p>
-                <button type="button" onclick="closeCheckout()" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition">
-                    Selesai & Kembali ke Halaman Utama
+                <h3 class="text-lg font-bold text-white mb-2">Terima Kasih!</h3>
+                <p id="confirmText" class="text-xs sm:text-sm text-stone-300 leading-relaxed mb-5"></p>
+                <button type="button" onclick="closeCheckout()" class="w-full py-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-white font-semibold text-sm transition">
+                    Tutup
                 </button>
             </div>
         </div>
@@ -532,100 +495,100 @@
     <script>
         const acousticModules = [
             {
-                num: "AKUSTIK 01",
+                num: "01",
                 title: "Mengenal Gitar Akustik, Postur & Tuning Standar",
-                desc: "Mengenal bagian gitar akustik (steel & nylon), posisi duduk ergonomis, cara memegang pick, dan menyetem nada standar E-A-D-G-B-E.",
+                desc: "Mengenal bagian gitar akustik (steel & nylon), posisi duduk nyaman, cara memegang pick, dan menyetem nada standar E-A-D-G-B-E.",
                 free: true
             },
             {
-                num: "AKUSTIK 02",
+                num: "02",
                 title: "Senam Jari & Kekuatan Tekanan Fret (Anti-Sember)",
-                desc: "Latihan penguatan jari tangan kiri agar ujung jari tidak mudah sakit dan nada terdengar bulat jernih tanpa buzzing.",
+                desc: "Latihan penguatan jari tangan kiri agar ujung jari tidak cepat lelah dan bunyi senar keluar bulat tanpa buzzing.",
                 free: true
             },
             {
-                num: "AKUSTIK 03",
+                num: "03",
                 title: "8 Kunci Dasar Wajib (Open Chords) & Transisi Cepat",
-                desc: "Menguasai kunci C, A, G, E, D, Am, Em, Dm serta trik berpindah antar kunci tanpa jeda terputus.",
+                desc: "Menguasai kunci C, A, G, E, D, Am, Em, Dm beserta trik berpindah antar kunci tanpa jeda terputus.",
                 free: false
             },
             {
-                num: "AKUSTIK 04",
+                num: "04",
                 title: "Pola Genjrengan (Strumming) Pop, Folk & Ibadah",
                 desc: "Melatih ayunan pergelangan tangan kanan pada ketukan 4/4, 3/4, dan pola strumming dinamis untuk mengiringi vokal.",
                 free: false
             },
             {
-                num: "AKUSTIK 05",
+                num: "05",
                 title: "Menaklukkan Kunci Gantung Pertama (F & Bm)",
-                desc: "Teknik bertahap menekan Barre Chord (kunci palang/gantung) tanpa membuat pergelangan tangan kram.",
+                desc: "Langkah bertahap menekan Barre Chord (kunci gantung) tanpa membuat pergelangan tangan kram.",
                 free: false
             },
             {
-                num: "AKUSTIK 06",
+                num: "06",
                 title: "Dasar Petikan Jari (Fingerstyle & Arpeggio)",
-                desc: "Pembagian tugas jempol (bass senar 6-5-4) dan jari telunjuk-tengah-manis (senar 3-2-1) untuk lagu-lagu akustik syahdu.",
+                desc: "Pembagian tugas jempol (bass senar 6-5-4) dan jari telunjuk-tengah-manis (senar 3-2-1) untuk lagu-lagu akustik pelan.",
                 free: false
             },
             {
-                num: "AKUSTIK 07",
+                num: "07",
                 title: "Penggunaan Capo & Transposisi Nada Dasar Lagu",
-                desc: "Cara memakai Capo untuk menyesuaikan tinggi-rendah nada lagu dengan suara penyanyi tanpa harus menghafal kunci baru.",
+                desc: "Cara memakai Capo untuk menyesuaikan tinggi-rendah nada lagu dengan suara penyanyi tanpa menghafal kunci baru.",
                 free: false
             },
             {
-                num: "AKUSTIK 08",
+                num: "08",
                 title: "Tugas Akhir: Mengiringi Lagu Utuh (Strumming + Petikan)",
-                desc: "Menggabungkan pola petikan di bait (verse) dan genjrengan penuh di reff (chorus) pada lagu lengkap.",
+                desc: "Menggabungkan pola petikan di bagian bait dan genjrengan penuh di bagian reff pada lagu lengkap.",
                 free: false
             }
         ];
 
         const electricModules = [
             {
-                num: "ELEKTRIK 01",
-                title: "Mengenal Senjata & Setting Awal (Anti-Noise)",
+                num: "01",
+                title: "Mengenal Gitar Elektrik & Setting Ampli Anti-Noise",
                 desc: "Anatomi gitar elektrik, fungsi pickup bridge/neck, cara memegang pick, serta dasar mengatur suara Clean, Crunch, dan Distortion agar jernih.",
                 free: true
             },
             {
-                num: "ELEKTRIK 02",
+                num: "02",
                 title: "Senam Jari & Koordinasi Tangan",
-                desc: "Latihan chromatic 1-2-3-4, sinkronisasi alternate picking (atas-bawah), dan teknik muting dasar meredam senar liar saat memakai distorsi.",
+                desc: "Latihan chromatic 1-2-3-4, sinkronisasi alternate picking (atas-bawah), dan teknik meredam senar liar saat memakai distorsi.",
                 free: true
             },
             {
-                num: "ELEKTRIK 03",
+                num: "03",
                 title: "Kunci Dasar (Open Chords) & Strumming Clean",
-                desc: "Menguasai kunci wajib C, A, G, E, D, Am, Em, Dm pada channel Clean serta latihan perpindahan kunci mengikuti metronom.",
+                desc: "Menguasai kunci wajib C, A, G, E, D, Am, Em, Dm pada channel Clean serta latihan perpindahan kunci mengikuti tempo.",
                 free: false
             },
             {
-                num: "ELEKTRIK 04",
+                num: "04",
                 title: "Pondasi Rock & Pop: Power Chords",
-                desc: "Bentuk dasar Power Chords di senar 6 & 5 serta cara menggesernya ke seluruh papan fret untuk memainkan ratusan lagu rock.",
+                desc: "Bentuk dasar Power Chords di senar 6 & 5 serta cara menggesernya ke seluruh papan fret.",
                 free: false
             },
             {
-                num: "ELEKTRIK 05",
+                num: "05",
                 title: "Teknik Khas Gitar Elektrik (Ekspresi)",
-                desc: "Menguasai Palm Muting (suara chug rapat), Hammer-on, Pull-off, Slide, dan Bending dasar untuk memberi nyawa pada permainan.",
+                desc: "Menguasai Palm Muting, Hammer-on, Pull-off, Slide, dan Bending dasar untuk memberi dinamika permainan.",
                 free: false
             },
             {
-                num: "ELEKTRIK 06",
+                num: "06",
                 title: "Membaca Tablature (TAB) & Rhythm",
-                desc: "Cara cepat membaca gitar TAB tanpa harus bisa not balok, ditambah pemahaman ketukan 4/4 dan nilai not dasar.",
+                desc: "Cara cepat membaca gitar TAB tanpa not balok, ditambah pemahaman ketukan 4/4 dan nilai not dasar.",
                 free: false
             },
             {
-                num: "ELEKTRIK 07",
+                num: "07",
                 title: "Melodi Pertama: Minor Pentatonic Scale",
                 desc: "Hafalan pola 1 Minor Pentatonic Scale dan cara berlatih improvisasi melodi sederhana di atas backing track.",
                 free: false
             },
             {
-                num: "ELEKTRIK 08",
+                num: "08",
                 title: "Tugas Akhir: Mainkan Lagu Pertama!",
                 desc: "Menggabungkan semua teknik untuk memainkan lagu utuh dari intro sampai solo penutup bersama backing track.",
                 free: false
@@ -635,26 +598,24 @@
         function renderCurriculum(track) {
             const accordionContainer = document.getElementById('curriculumAccordion');
             const data = track === 'acoustic' ? acousticModules : electricModules;
-            const badgeColor = track === 'acoustic'
-                ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
-                : 'bg-red-500/10 text-red-400 border-red-500/20';
+            const labelPrefix = track === 'acoustic' ? 'Akustik' : 'Elektrik';
 
             accordionContainer.innerHTML = '';
             data.forEach((mod, idx) => {
                 const item = document.createElement('div');
-                item.className = "bg-zinc-900/70 border border-zinc-800 rounded-xl overflow-hidden";
+                item.className = "bg-stone-900/60 border border-stone-800 rounded-xl overflow-hidden";
                 item.innerHTML = `
-                    <button type="button" onclick="toggleModule(${idx})" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-zinc-800/50 transition">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded border shrink-0 ${badgeColor}">${mod.num}</span>
-                            <span class="font-semibold text-sm sm:text-base text-white">${mod.title}</span>
+                    <button type="button" onclick="toggleModule(${idx})" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stone-800/40 transition">
+                        <div class="flex items-center gap-3.5">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded bg-stone-800 text-amber-400 shrink-0">${labelPrefix} ${mod.num}</span>
+                            <span class="font-semibold text-sm sm:text-base text-stone-100">${mod.title}</span>
                         </div>
                         <div class="flex items-center gap-2 shrink-0 ml-2">
-                            ${mod.free ? '<span class="hidden sm:inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">Sampel Gratis</span>' : ''}
-                            <span id="icon-${idx}" class="text-zinc-400 font-bold text-lg transition-transform">+</span>
+                            ${mod.free ? '<span class="hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded bg-stone-800 text-stone-300">Gratis</span>' : ''}
+                            <span id="icon-${idx}" class="text-stone-400 font-bold text-lg">+</span>
                         </div>
                     </button>
-                    <div id="content-${idx}" class="hidden px-5 pb-4 pt-1 text-xs sm:text-sm text-zinc-400 border-t border-zinc-800/60">
+                    <div id="content-${idx}" class="hidden px-5 pb-4 pt-1 text-xs sm:text-sm text-stone-400 border-t border-stone-800/60 leading-relaxed">
                         ${mod.desc}
                     </div>
                 `;
@@ -668,15 +629,13 @@
             const subtitle = document.getElementById('trackSubtitle');
 
             if (track === 'acoustic') {
-                tabAcoustic.className = "py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-orange-600 text-zinc-950 shadow-lg";
-                tabElectric.className = "py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 text-zinc-400 hover:text-white";
-                subtitle.className = "text-center text-xs sm:text-sm text-amber-400 font-medium mb-5";
-                subtitle.textContent = "Menampilkan Kurikulum Gitar Akustik Dasar — Cocok untuk pemula dengan gitar akustik standar di rumah.";
+                tabAcoustic.className = "py-2.5 px-4 rounded-lg font-bold text-xs sm:text-sm transition bg-amber-500 text-stone-950";
+                tabElectric.className = "py-2.5 px-4 rounded-lg font-bold text-xs sm:text-sm transition text-stone-400 hover:text-white";
+                subtitle.textContent = "Kurikulum Gitar Akustik — Cocok untuk pemula dengan gitar akustik standar (senar steel maupun nylon).";
             } else {
-                tabElectric.className = "py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-orange-600 text-white shadow-lg";
-                tabAcoustic.className = "py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 text-zinc-400 hover:text-white";
-                subtitle.className = "text-center text-xs sm:text-sm text-red-400 font-medium mb-5";
-                subtitle.textContent = "Menampilkan Kurikulum Gitar Elektrik Dasar — Fokus tone anti-noise, Power Chords, dan melodi.";
+                tabElectric.className = "py-2.5 px-4 rounded-lg font-bold text-xs sm:text-sm transition bg-amber-500 text-stone-950";
+                tabAcoustic.className = "py-2.5 px-4 rounded-lg font-bold text-xs sm:text-sm transition text-stone-400 hover:text-white";
+                subtitle.textContent = "Kurikulum Gitar Elektrik — Fokus pengaturan suara ampli bersih, Power Chords, dan melodi.";
             }
             renderCurriculum(track);
         }
@@ -717,20 +676,20 @@
             osc.start(now);
             osc.stop(now + 1.6);
 
-            document.getElementById('audioStatus').textContent = `Membunyikan: ${label} — ${freq} Hz`;
+            document.getElementById('audioStatus').textContent = `Nada: ${label} (${freq} Hz)`;
         }
 
         function playAcousticChordDemo() {
             initAudio();
             const chords = [
-                { notes: [98.00, 123.47, 146.83, 196.00, 246.94, 392.00], time: 0, dur: 0.85, name: "Kunci G Mayor (Akustik)" },
-                { notes: [130.81, 164.81, 196.00, 261.63, 329.63], time: 0.9, dur: 0.85, name: "Kunci C Mayor (Akustik)" },
-                { notes: [146.83, 220.00, 293.66, 369.99], time: 1.8, dur: 1.1, name: "Kunci D Mayor (Akustik)" }
+                { notes: [98.00, 123.47, 146.83, 196.00, 246.94, 392.00], time: 0, dur: 0.85, name: "G Mayor" },
+                { notes: [130.81, 164.81, 196.00, 261.63, 329.63], time: 0.9, dur: 0.85, name: "C Mayor" },
+                { notes: [146.83, 220.00, 293.66, 369.99], time: 1.8, dur: 1.1, name: "D Mayor" }
             ];
 
             chords.forEach(chord => {
                 setTimeout(() => {
-                    document.getElementById('audioStatus').textContent = `Strumming Akustik: ${chord.name}`;
+                    document.getElementById('audioStatus').textContent = `Kunci Akustik: ${chord.name}`;
                     chord.notes.forEach((freq, i) => {
                         const now = audioCtx.currentTime + (i * 0.035);
                         const osc = audioCtx.createOscillator();
@@ -755,15 +714,15 @@
         function playPowerChordDemo() {
             initAudio();
             const riff = [
-                { notes: [82.41, 123.47, 164.81], time: 0, dur: 0.35, name: "E5 Power Chord" },
-                { notes: [82.41, 123.47, 164.81], time: 0.4, dur: 0.25, name: "E5 Palm Mute" },
-                { notes: [98.00, 146.83, 196.00], time: 0.75, dur: 0.35, name: "G5 Power Chord" },
-                { notes: [110.00, 164.81, 220.00], time: 1.15, dur: 0.65, name: "A5 Power Chord" }
+                { notes: [82.41, 123.47, 164.81], time: 0, dur: 0.35, name: "E5" },
+                { notes: [82.41, 123.47, 164.81], time: 0.4, dur: 0.25, name: "E5 (Mute)" },
+                { notes: [98.00, 146.83, 196.00], time: 0.75, dur: 0.35, name: "G5" },
+                { notes: [110.00, 164.81, 220.00], time: 1.15, dur: 0.65, name: "A5" }
             ];
 
             riff.forEach(chord => {
                 setTimeout(() => {
-                    document.getElementById('audioStatus').textContent = `Riff Elektrik: ${chord.name}`;
+                    document.getElementById('audioStatus').textContent = `Power Chord: ${chord.name}`;
                     chord.notes.forEach(freq => {
                         const now = audioCtx.currentTime;
                         const osc = audioCtx.createOscillator();
@@ -838,7 +797,7 @@
             const email = document.getElementById('buyerEmail').value.trim();
             const track = document.getElementById('guitarTrack').value;
 
-            document.getElementById('confirmText').innerHTML = `Pembayaran Anda untuk <strong>${selectedPackage} (${track})</strong> atas nama <strong>${name}</strong> sedang diverifikasi.<br><br>Link akses materi akan segera dikirimkan ke email <strong>${email}</strong>.`;
+            document.getElementById('confirmText').innerHTML = `Konfirmasi pembayaran <strong>${selectedPackage} (${track})</strong> atas nama <strong>${name}</strong> sudah kami terima.<br><br>Link akses materi akan segera dikirim ke email <strong>${email}</strong>.`;
             document.getElementById('checkoutStep2').classList.add('hidden');
             document.getElementById('checkoutStep3').classList.remove('hidden');
         }
