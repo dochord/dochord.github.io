@@ -212,7 +212,7 @@
                     Pilih Paket Sesuai Cara Belajarmu
                 </h2>
                 <p class="text-sm text-stone-600 leading-relaxed">
-                    Semua paket berlaku untuk pilihan jalur Gitar Akustik maupun Gitar Elektrik. Cukup sekali bayar lewat QRIS untuk akses selamanya.
+                    Tersedia paket belajar mandiri sekali bayar maupun program les privat rutin bulanan bersama Mando untuk jalur Gitar Akustik maupun Elektrik.
                 </p>
             </div>
 
@@ -289,6 +289,37 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- Row 4: Les Privat Online Bulanan (Langganan Rutin) -->
+                <div class="bg-pink-50/40 border-2 border-stone-900 rounded-lg p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
+                    <div class="max-w-xl">
+                        <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+                            <h3 class="text-lg font-bold text-stone-900">Les Privat Online 1-on-1 (Rutin Bulanan)</h3>
+                            <span class="text-[11px] font-semibold bg-stone-900 text-pink-200 px-2.5 py-0.5 rounded">Kuota Maks. 10 Murid/Bulan</span>
+                        </div>
+                        <p class="text-sm text-stone-700 mb-3">
+                            Program bimbingan intensif setiap minggu bareng Mando untuk kamu yang ingin jadwal latihan disiplin, koreksi langsung, dan progres terarah.
+                        </p>
+                        <p class="text-xs text-stone-600 leading-relaxed">
+                            Termasuk: <strong>4x Live Video Call 1-on-1</strong> (1x seminggu @ 50–60 menit via Zoom/Meet/WA) • Gratis Semua E-Book Akustik & Elektrik • Bebas Request Lagu • Konsultasi Harian via WA
+                        </p>
+                        <p class="text-[11px] text-stone-500 mt-2">
+                            *Tersedia juga opsi guru datang ke rumah (<strong>Home Visit</strong>) khusus area Surabaya. Hubungi WA untuk cek jadwal & transport.
+                        </p>
+                    </div>
+                    <div class="flex sm:items-center justify-between md:justify-end gap-5 pt-4 md:pt-0 border-t md:border-t-0 border-stone-300 shrink-0">
+                        <div class="text-left md:text-right">
+                            <div class="text-2xl font-bold text-stone-900">Rp 499.000</div>
+                            <div class="text-xs text-stone-600">/ bulan (4x pertemuan)</div>
+                        </div>
+                        <a href="https://wa.me/6281374408094?text=Halo%20Kak%20Mando%2C%20saya%20tertarik%20daftar%20*Les%20Privat%20Online%20Bulanan%20DoChord*%20(Rp%20499.000%2Fbulan).%20Boleh%20cek%20slot%20jadwal%20yang%20masih%20kosong%3F" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="px-5 py-2.5 rounded-md bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold transition text-center">
+                            Cek Slot Jadwal
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -313,7 +344,7 @@
                 <div>
                     <h4 class="font-bold text-stone-900 mb-2">Bagaimana cara akses materinya setelah bayar?</h4>
                     <p class="text-stone-600 leading-relaxed">
-                        Setelah scan QRIS selesai, link Google Drive berisi E-Book PDF, video, dan audio latihannya dikirim ke email yang kamu daftarkan.
+                        Setelah pembayaran terkonfirmasi, link Google Drive berisi E-Book PDF, video, dan audio latihannya langsung dikirim ke email dan WhatsApp kamu.
                     </p>
                 </div>
             </div>
@@ -363,7 +394,7 @@
         </div>
     </div>
 
-    <!-- Direct QRIS Checkout Modal -->
+    <!-- Direct Checkout Modal -->
     <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-[#FAF8F5] border border-stone-300 rounded-lg max-w-md w-full p-6 relative max-h-[92vh] overflow-y-auto text-stone-900">
             <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 text-stone-500 hover:text-stone-900 text-xl">&times;</button>
@@ -392,22 +423,24 @@
                         <input type="email" id="buyerEmail" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded bg-white border border-stone-300 text-stone-900 focus:outline-none focus:border-pink-600">
                     </div>
                     <button type="submit" class="w-full py-3 rounded bg-pink-400 hover:bg-pink-300 text-stone-950 font-semibold transition">
-                        Lanjut ke Pembayaran QRIS
+                        Lanjut ke Pembayaran
                     </button>
                 </form>
             </div>
 
-            <!-- Step 2: QRIS -->
+            <!-- Step 2: Payment -->
             <div id="checkoutStep2" class="hidden text-center">
                 <p class="text-xs text-stone-500 mb-1">Langkah 2 dari 2</p>
-                <h3 class="text-lg font-bold text-stone-900">Scan QRIS Pembayaran</h3>
+                <h3 class="text-lg font-bold text-stone-900">Pembayaran Kelas DoChord</h3>
                 <p id="qrisSummary" class="text-xs text-stone-600 mt-1 mb-4"></p>
 
-                <div class="bg-white border border-stone-300 rounded-lg p-4 max-w-[240px] mx-auto mb-4">
-                    <img src="./qris.jpg" id="qrisImage" onerror="handleQrisMissing()" alt="QRIS DoChord" class="w-full h-auto mx-auto">
-                    <div id="qrisPlaceholder" class="hidden py-6 px-3 text-stone-700 text-xs space-y-1.5 border border-dashed border-stone-300 rounded">
-                        <div class="font-bold text-stone-900">Kode QRIS Belum Diunggah</div>
-                        <p class="text-[11px] text-stone-500">Upload file <strong>qris.jpg</strong> ke repository GitHub DoChord agar muncul di kotak ini.</p>
+                <div class="bg-white border border-stone-300 rounded-lg p-4 max-w-[260px] mx-auto mb-4">
+                    <img src="./qris.jpg" id="qrisImage" onerror="handleQrisMissing()" alt="Pembayaran DoChord" class="w-full h-auto mx-auto">
+                    <div id="qrisPlaceholder" class="hidden py-5 px-3 text-stone-700 text-xs space-y-2 border border-dashed border-stone-300 rounded">
+                        <div class="font-bold text-stone-900">Transfer Manual / E-Wallet</div>
+                        <p class="text-[11px] text-stone-600 leading-relaxed">
+                            QRIS sedang dalam proses aktivasi. Klik tombol <strong>"Konfirmasi & Minta No. Rekening"</strong> di bawah untuk langsung terhubung ke WhatsApp Mando.
+                        </p>
                     </div>
                 </div>
 
@@ -421,13 +454,13 @@
                         <span id="qrisEmailDisplay" class="font-medium text-stone-900 truncate max-w-[170px]"></span>
                     </div>
                     <p class="text-[11px] text-stone-500 pt-1.5 border-t border-stone-200">
-                        Dapat dipindai lewat DANA, GoPay, OVO, ShopeePay, SeaBank, BCA, BRI, Mandiri, maupun BNI.
+                        Mendukung transfer Bank (BCA, BRI, Mandiri, BNI) & E-Wallet (DANA, GoPay, OVO, ShopeePay).
                     </p>
                 </div>
 
                 <div class="space-y-2">
                     <button type="button" onclick="confirmQrisPaid()" class="w-full py-3 rounded bg-pink-400 hover:bg-pink-300 text-stone-950 font-semibold text-sm transition">
-                        Saya Sudah Transfer
+                        Konfirmasi via WhatsApp →
                     </button>
                     <button type="button" onclick="backToStep1()" class="w-full py-2 text-stone-600 hover:text-stone-900 text-xs font-medium transition">
                         Kembali Ubah Data
@@ -437,7 +470,7 @@
 
             <!-- Step 3: Confirmation -->
             <div id="checkoutStep3" class="hidden text-center py-4">
-                <h3 class="font-editorial text-2xl text-stone-900 mb-2">Terima Kasih!</h3>
+                <h3 class="font-editorial text-2xl text-stone-900 mb-2">Pesanan Tercatat!</h3>
                 <p id="confirmText" class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-5"></p>
                 <button type="button" onclick="closeCheckout()" class="w-full py-2.5 rounded bg-stone-900 text-white font-semibold text-sm transition">
                     Tutup
@@ -506,13 +539,13 @@
             {
                 num: "07",
                 title: "Penggunaan Capo & Transposisi Nada Dasar Lagu",
-                desc: "Cara memakai Capo untuk menyesuaikan tinggi-rendah nada lagu dengan suara penyanyi tanpa menghafal kunci baru.",
+                desc: "Cara memakai Capo untuk menyesuaikan tinggi rendah nada vokal tanpa harus menghafal bentuk kunci baru yang sulit.",
                 free: false
             },
             {
                 num: "08",
-                title: "Tugas Akhir: Mengiringi Lagu Utuh (Strumming + Petikan)",
-                desc: "Menggabungkan pola petikan di bagian bait dan genjrengan penuh di bagian reff pada lagu lengkap.",
+                title: "Tugas Akhir: Mengiringi Lagu Utuh (Petikan + Genjrengan)",
+                desc: "Menggabungkan dinamika petikan di bagian bait (verse) dan genjrengan penuh di bagian reff untuk satu lagu utuh.",
                 free: false
             }
         ];
@@ -520,258 +553,246 @@
         const electricModules = [
             {
                 num: "01",
-                title: "Mengenal Gitar Elektrik & Setting Ampli Anti-Noise",
-                desc: "Anatomi gitar elektrik, fungsi pickup bridge/neck, cara memegang pick, serta dasar mengatur suara Clean, Crunch, dan Distortion agar jernih.",
+                title: "Anatomi Gitar Elektrik, Ampli & Setting Tone Dasar",
+                desc: "Mengenal fungsi pickup, knob volume/tone, selector switch, serta mengatur suara Clean & Overdrive yang bersih.",
                 free: true
             },
             {
                 num: "02",
-                title: "Senam Jari & Koordinasi Tangan",
-                desc: "Latihan chromatic 1-2-3-4, sinkronisasi alternate picking (atas-bawah), dan teknik meredam senar liar saat memakai distorsi.",
+                title: "Alternate Picking & Teknik Muting Anti-Noise",
+                desc: "Melatih petikan atas-bawah yang stabil serta teknik meredam senar yang tidak dimainkan agar suara distorsi tidak bocor.",
                 free: true
             },
             {
                 num: "03",
-                title: "Kunci Dasar (Open Chords) & Strumming Clean",
-                desc: "Menguasai kunci wajib C, A, G, E, D, Am, Em, Dm pada channel Clean serta latihan perpindahan kunci mengikuti tempo.",
+                title: "Power Chords & Palm Muting (Rhythm Rock & Pop)",
+                desc: "Menguasai bentuk Power Chord (5th chord) geser di senar 6 & 5 yang menjadi fondasi lagu-lagu rock, pop-punk, dan modern worship.",
                 free: false
             },
             {
                 num: "04",
-                title: "Pondasi Rock & Pop: Power Chords",
-                desc: "Bentuk dasar Power Chords di senar 6 & 5 serta cara menggesernya ke seluruh papan fret.",
+                title: "Triad Chords & Voicing Gitar Elektrik di Papan Fret Tengah",
+                desc: "Memainkan variasi kunci 3 senar di posisi tengah agar tidak bertabrakan frekuensi dengan gitar akustik atau keyboard.",
                 free: false
             },
             {
                 num: "05",
-                title: "Teknik Khas Gitar Elektrik (Ekspresi)",
-                desc: "Menguasai Palm Muting, Hammer-on, Pull-off, Slide, dan Bending dasar untuk memberi dinamika permainan.",
+                title: "Teknik Ekspresi Melodi: Hammer-On, Pull-Off & Slide",
+                desc: "Membuat permainan melodi terdengar halus dan menyambung (legato) tanpa harus memetik setiap nada.",
                 free: false
             },
             {
                 num: "06",
-                title: "Membaca Tablature (TAB) & Rhythm",
-                desc: "Cara cepat membaca gitar TAB tanpa not balok, ditambah pemahaman ketukan 4/4 dan nilai not dasar.",
+                title: "Bending & Vibrato yang Akurat (Tidak Fals)",
+                desc: "Melatih kekuatan jari mengangkat senar ke target nada yang tepat serta ayunan vibrato yang berkarakter.",
                 free: false
             },
             {
                 num: "07",
-                title: "Melodi Pertama: Minor Pentatonic Scale",
-                desc: "Hafalan pola 1 Minor Pentatonic Scale dan cara berlatih improvisasi melodi sederhana di atas backing track.",
+                title: "Tangga Nada Pentatonik Minor & Mayor (5 Posisi)",
+                desc: "Menguasai skala wajib gitaris elektrik untuk mulai merangkai isian melodi (fill-in) dan improvisasi solo sederhana.",
                 free: false
             },
             {
                 num: "08",
-                title: "Tugas Akhir: Mainkan Lagu Pertama!",
-                desc: "Menggabungkan semua teknik untuk memainkan lagu utuh dari intro sampai solo penutup bersama backing track.",
+                title: "Tugas Akhir: Bermain Rhythm & Solo Melodi dengan Backing Track",
+                desc: "Praktik menggabungkan rhythm section dan solo melodi penuh di atas musik pengiring standar band.",
                 free: false
             }
         ];
 
-        function renderCurriculum(track) {
-            const accordionContainer = document.getElementById('curriculumAccordion');
-            const data = track === 'acoustic' ? acousticModules : electricModules;
+        let currentTrack = 'acoustic';
+        let selectedPackageName = '';
+        let selectedPackagePrice = '';
 
-            accordionContainer.innerHTML = '';
-            data.forEach((mod, idx) => {
-                const item = document.createElement('div');
-                item.innerHTML = `
-                    <button type="button" onclick="toggleModule(${idx})" class="w-full py-4 flex items-center justify-between text-left hover:bg-pink-100/40 px-2 transition">
+        function renderModules() {
+            const container = document.getElementById('curriculumAccordion');
+            const list = currentTrack === 'acoustic' ? acousticModules : electricModules;
+
+            container.innerHTML = list.map((mod, idx) => `
+                <div class="py-4">
+                    <button type="button" onclick="toggleAccordion(${idx})" class="w-full flex items-center justify-between gap-4 text-left group">
                         <div class="flex items-baseline gap-4">
-                            <span class="text-xs font-mono text-stone-400 shrink-0">${mod.num}</span>
-                            <span class="font-semibold text-sm sm:text-base text-stone-900">${mod.title}</span>
+                            <span class="text-xs font-mono text-pink-700 font-bold">MODUL ${mod.num}</span>
+                            <span class="text-sm sm:text-base font-semibold text-stone-900 group-hover:text-pink-700 transition">${mod.title}</span>
                         </div>
-                        <div class="flex items-center gap-3 shrink-0 ml-3">
-                            ${mod.free ? '<span class="hidden sm:inline-block text-[11px] text-pink-700 font-medium">Sampel Gratis</span>' : ''}
-                            <span id="icon-${idx}" class="text-stone-500 text-lg">+</span>
+                        <div class="flex items-center gap-3 shrink-0">
+                            ${mod.free ? '<span class="hidden sm:inline-block text-[11px] font-medium bg-pink-100 text-pink-900 px-2 py-0.5 rounded">Pratinjau</span>' : ''}
+                            <span id="icon-${idx}" class="text-stone-500 text-lg font-light">+</span>
                         </div>
                     </button>
-                    <div id="content-${idx}" class="hidden pb-4 pl-10 pr-4 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                    <div id="desc-${idx}" class="hidden pt-2.5 pl-0 sm:pl-20 pr-6 text-xs sm:text-sm text-stone-600 leading-relaxed">
                         ${mod.desc}
                     </div>
-                `;
-                accordionContainer.appendChild(item);
-            });
+                </div>
+            `).join('');
         }
 
-        function switchTrack(track) {
-            const tabAcoustic = document.getElementById('tabAcoustic');
-            const tabElectric = document.getElementById('tabElectric');
-            const subtitle = document.getElementById('trackSubtitle');
-
-            if (track === 'acoustic') {
-                tabAcoustic.className = "pb-2.5 text-sm font-bold text-stone-950 border-b-2 border-pink-600 transition";
-                tabElectric.className = "pb-2.5 text-sm font-medium text-stone-500 hover:text-stone-900 border-b-2 border-transparent transition";
-                subtitle.textContent = "Disarankan untuk pemula yang berlatih memakai gitar akustik senar steel maupun nylon di rumah.";
-            } else {
-                tabElectric.className = "pb-2.5 text-sm font-bold text-stone-950 border-b-2 border-pink-600 transition";
-                tabAcoustic.className = "pb-2.5 text-sm font-medium text-stone-500 hover:text-stone-900 border-b-2 border-transparent transition";
-                subtitle.textContent = "Fokus pengaturan suara ampli bersih anti-noise, Power Chords, dan melodi dasar.";
-            }
-            renderCurriculum(track);
-        }
-
-        function toggleModule(idx) {
-            const content = document.getElementById(`content-${idx}`);
+        function toggleAccordion(idx) {
+            const desc = document.getElementById(`desc-${idx}`);
             const icon = document.getElementById(`icon-${idx}`);
-            const isHidden = content.classList.contains('hidden');
-            content.classList.toggle('hidden');
+            const isHidden = desc.classList.contains('hidden');
+            desc.classList.toggle('hidden');
             icon.textContent = isHidden ? '−' : '+';
         }
 
-        renderCurriculum('acoustic');
+        function switchTrack(track) {
+            currentTrack = track;
+            const tabA = document.getElementById('tabAcoustic');
+            const tabE = document.getElementById('tabElectric');
+            const subtitle = document.getElementById('trackSubtitle');
 
-        // Web Audio API Synthesizer
-        let audioCtx;
-        function initAudio() {
+            if (track === 'acoustic') {
+                tabA.className = "pb-2.5 text-sm font-bold text-stone-950 border-b-2 border-pink-600 transition";
+                tabE.className = "pb-2.5 text-sm font-medium text-stone-500 hover:text-stone-900 border-b-2 border-transparent transition";
+                subtitle.textContent = "Disarankan untuk pemula yang berlatih memakai gitar akustik senar steel maupun nylon di rumah.";
+            } else {
+                tabE.className = "pb-2.5 text-sm font-bold text-stone-950 border-b-2 border-pink-600 transition";
+                tabA.className = "pb-2.5 text-sm font-medium text-stone-500 hover:text-stone-900 border-b-2 border-transparent transition";
+                subtitle.textContent = "Cocok untuk pemula maupun pemain akustik yang ingin menguasai teknik gitar elektrik, overdrive, dan solo melodi.";
+            }
+            renderModules();
+        }
+
+        // Web Audio API Guitar Tuner & Chord Demo
+        let audioCtx = null;
+
+        function getAudioContext() {
             if (!audioCtx) {
                 audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
         }
 
         function playNote(freq, label) {
-            initAudio();
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
+            const ctx = getAudioContext();
+            const now = ctx.currentTime;
 
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, now);
+            const osc1 = ctx.createOscillator();
+            const osc2 = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const filter = ctx.createBiquadFilter();
 
-            gain.gain.setValueAtTime(0.32, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 1.6);
+            osc1.type = 'triangle';
+            osc2.type = 'sawtooth';
+            osc1.frequency.setValueAtTime(freq, now);
+            osc2.frequency.setValueAtTime(freq, now);
 
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1800, now);
+            filter.frequency.exponentialRampToValueAtTime(450, now + 1.8);
 
-            osc.start(now);
-            osc.stop(now + 1.6);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.28, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 2.2);
 
-            document.getElementById('audioStatus').textContent = `${label} (${freq} Hz)`;
+            osc1.connect(filter);
+            osc2.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + 2.25);
+            osc2.stop(now + 2.25);
+
+            if (label) {
+                document.getElementById('audioStatus').textContent = `Membunyikan: ${label} (${freq} Hz)`;
+            }
+        }
+
+        function strumChord(freqs, delayStep = 0.045) {
+            freqs.forEach((f, i) => {
+                setTimeout(() => playNote(f, null), i * delayStep * 1000);
+            });
         }
 
         function playAcousticChordDemo() {
-            initAudio();
-            const chords = [
-                { notes: [98.00, 123.47, 146.83, 196.00, 246.94, 392.00], time: 0, dur: 0.85, name: "G Mayor" },
-                { notes: [130.81, 164.81, 196.00, 261.63, 329.63], time: 0.9, dur: 0.85, name: "C Mayor" },
-                { notes: [146.83, 220.00, 293.66, 369.99], time: 1.8, dur: 1.1, name: "D Mayor" }
-            ];
-
-            chords.forEach(chord => {
-                setTimeout(() => {
-                    document.getElementById('audioStatus').textContent = `Kunci Akustik: ${chord.name}`;
-                    chord.notes.forEach((freq, i) => {
-                        const now = audioCtx.currentTime + (i * 0.035);
-                        const osc = audioCtx.createOscillator();
-                        const gain = audioCtx.createGain();
-
-                        osc.type = 'triangle';
-                        osc.frequency.setValueAtTime(freq, now);
-
-                        gain.gain.setValueAtTime(0.14, now);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + chord.dur);
-
-                        osc.connect(gain);
-                        gain.connect(audioCtx.destination);
-
-                        osc.start(now);
-                        osc.stop(now + chord.dur);
-                    });
-                }, chord.time * 1000);
-            });
+            document.getElementById('audioStatus').textContent = "Memutar contoh progresi kunci akustik: G — C — D";
+            strumChord([98.00, 123.47, 146.83, 196.00, 246.94, 392.00]); // G
+            setTimeout(() => strumChord([130.81, 164.81, 196.00, 261.63, 329.63]), 1100); // C
+            setTimeout(() => strumChord([146.83, 220.00, 293.66, 369.99]), 2200); // D
         }
 
         function playPowerChordDemo() {
-            initAudio();
-            const riff = [
-                { notes: [82.41, 123.47, 164.81], time: 0, dur: 0.35, name: "E5" },
-                { notes: [82.41, 123.47, 164.81], time: 0.4, dur: 0.25, name: "E5 (Mute)" },
-                { notes: [98.00, 146.83, 196.00], time: 0.75, dur: 0.35, name: "G5" },
-                { notes: [110.00, 164.81, 220.00], time: 1.15, dur: 0.65, name: "A5" }
-            ];
-
-            riff.forEach(chord => {
-                setTimeout(() => {
-                    document.getElementById('audioStatus').textContent = `Power Chord: ${chord.name}`;
-                    chord.notes.forEach(freq => {
-                        const now = audioCtx.currentTime;
-                        const osc = audioCtx.createOscillator();
-                        const gain = audioCtx.createGain();
-                        const filter = audioCtx.createBiquadFilter();
-
-                        osc.type = 'sawtooth';
-                        osc.frequency.setValueAtTime(freq, now);
-
-                        filter.type = 'lowpass';
-                        filter.frequency.setValueAtTime(1800, now);
-
-                        gain.gain.setValueAtTime(0.16, now);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + chord.dur);
-
-                        osc.connect(filter);
-                        filter.connect(gain);
-                        gain.connect(audioCtx.destination);
-
-                        osc.start(now);
-                        osc.stop(now + chord.dur);
-                    });
-                }, chord.time * 1000);
-            });
+            document.getElementById('audioStatus').textContent = "Memutar contoh Power Chord elektrik: E5 — G5 — A5";
+            strumChord([82.41, 123.47, 164.81], 0.02); // E5
+            setTimeout(() => strumChord([98.00, 146.83, 196.00], 0.02), 900); // G5
+            setTimeout(() => strumChord([110.00, 164.81, 220.00], 0.02), 1800); // A5
         }
 
-        // Modals & Direct QRIS Flow
-        let selectedPackage = '';
-        let selectedPrice = '';
-
+        // Modals Logic
         function openSampleModal() {
             document.getElementById('sampleModal').classList.remove('hidden');
         }
+
         function closeSampleModal() {
             document.getElementById('sampleModal').classList.add('hidden');
         }
-        function openCheckout(pkg, price) {
-            selectedPackage = pkg;
-            selectedPrice = price;
-            document.getElementById('checkoutTitle').textContent = pkg;
-            document.getElementById('checkoutPrice').textContent = price;
+
+        function openCheckout(pkgName, pkgPrice) {
+            selectedPackageName = pkgName;
+            selectedPackagePrice = pkgPrice;
+
+            document.getElementById('checkoutTitle').textContent = pkgName;
+            document.getElementById('checkoutPrice').textContent = pkgPrice;
             document.getElementById('checkoutStep1').classList.remove('hidden');
             document.getElementById('checkoutStep2').classList.add('hidden');
             document.getElementById('checkoutStep3').classList.add('hidden');
             document.getElementById('checkoutModal').classList.remove('hidden');
         }
+
         function closeCheckout() {
             document.getElementById('checkoutModal').classList.add('hidden');
         }
+
+        function handleQrisMissing() {
+            document.getElementById('qrisImage').classList.add('hidden');
+            document.getElementById('qrisPlaceholder').classList.remove('hidden');
+        }
+
         function proceedToQris(e) {
             e.preventDefault();
             const track = document.getElementById('guitarTrack').value;
-            const email = document.getElementById('buyerEmail').value.trim();
+            const email = document.getElementById('buyerEmail').value;
 
-            document.getElementById('qrisSummary').textContent = `${selectedPackage} • ${track}`;
-            document.getElementById('qrisAmountDisplay').textContent = selectedPrice;
+            document.getElementById('qrisSummary').textContent = `${selectedPackageName} • ${track}`;
+            document.getElementById('qrisAmountDisplay').textContent = selectedPackagePrice;
             document.getElementById('qrisEmailDisplay').textContent = email;
 
             document.getElementById('checkoutStep1').classList.add('hidden');
             document.getElementById('checkoutStep2').classList.remove('hidden');
         }
+
         function backToStep1() {
             document.getElementById('checkoutStep2').classList.add('hidden');
             document.getElementById('checkoutStep1').classList.remove('hidden');
         }
-        function handleQrisMissing() {
-            document.getElementById('qrisImage').classList.add('hidden');
-            document.getElementById('qrisPlaceholder').classList.remove('hidden');
-        }
+
         function confirmQrisPaid() {
-            const name = document.getElementById('buyerName').value.trim();
-            const email = document.getElementById('buyerEmail').value.trim();
+            const name = document.getElementById('buyerName').value;
+            const email = document.getElementById('buyerEmail').value;
             const track = document.getElementById('guitarTrack').value;
 
-            document.getElementById('confirmText').innerHTML = `Konfirmasi pembayaran <strong>${selectedPackage} (${track})</strong> atas nama <strong>${name}</strong> sudah kami catat.<br><br>Link akses materi akan segera dikirim ke email <strong>${email}</strong>.`;
+            const waMessage = `Halo Kak Mando, saya ingin konfirmasi pendaftaran kelas *DoChord*:%0A%0A` +
+                `• *Nama:* ${encodeURIComponent(name)}%0A` +
+                `• *Email:* ${encodeURIComponent(email)}%0A` +
+                `• *Paket:* ${encodeURIComponent(selectedPackageName)} (${encodeURIComponent(selectedPackagePrice)})%0A` +
+                `• *Jalur:* ${encodeURIComponent(track)}%0A%0A` +
+                `Mohon info nomor rekening/QRIS atau konfirmasi pengiriman akses materinya ya Kak. Terima kasih!`;
+
+            window.open(`https://wa.me/6281374408094?text=${waMessage}`, '_blank');
+
+            document.getElementById('confirmText').innerHTML = `Halo <strong>${name}</strong>, jendela WhatsApp ke Mando sudah dibuka. Silakan kirim pesan konfirmasi tersebut agar akses folder materi <strong>${track}</strong> segera dikirim ke <strong>${email}</strong>.`;
             document.getElementById('checkoutStep2').classList.add('hidden');
             document.getElementById('checkoutStep3').classList.remove('hidden');
         }
+
+        // Initialize Modules on Load
+        renderModules();
     </script>
 </body>
 </html>
