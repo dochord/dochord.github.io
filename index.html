@@ -163,7 +163,7 @@
         </div>
     </section>
 
-    <!-- Practical Tuner Section with Vibrating Guitar Strings -->
+    <!-- Practical Tuner Section with Realistic Plucked String & Overdrive Synthesis -->
     <section id="tuner" class="py-16 md:py-20 bg-pink-50/50 border-b border-stone-300/80">
         <div class="max-w-5xl mx-auto px-5">
             <div class="grid md:grid-cols-12 gap-8 items-center">
@@ -705,8 +705,11 @@
             renderModules();
         }
 
-        // Web Audio API Guitar Tuner, String Vibration & Chord Demo
+        // =====================================================================
+        // REALISTIC PHYSICAL STRING SYNTHESIS (KARPLUS-STRONG + AMP OVERDRIVE)
+        // =====================================================================
         let audioCtx = null;
+        let distortionCurveCache = null;
         const stringTimers = {};
 
         function getAudioContext() {
@@ -719,7 +722,58 @@
             return audioCtx;
         }
 
-        function triggerStringVibration(stringNum, durationMs = 2000) {
+        // Kurva Overdrive Hangat (Tube Amp Style, bukan distorsi robot kasar)
+        function getWarmOverdriveCurve(drive = 22) {
+            if (distortionCurveCache) return distortionCurveCache;
+            const samples = 44100;
+            const curve = new Float32Array(samples);
+            for (let i = 0; i < samples; ++i) {
+                const x = (i * 2) / samples - 1;
+                // Soft asymmetrical tube saturation
+                curve[i] = Math.tanh(x * (drive * 0.35)) + 0.08 * Math.tanh(x * x * 4);
+            }
+            distortionCurveCache = curve;
+            return curve;
+        }
+
+        // Menghasilkan buffer audio senar gitar fisik (Karplus-Strong Algorithm)
+        function createPluckedStringBuffer(ctx, freq, durationSec = 2.6, brightness = 0.48, damping = 0.996) {
+            const sampleRate = ctx.sampleRate;
+            const totalSamples = Math.floor(sampleRate * durationSec);
+            const period = Math.max(2, Math.round(sampleRate / freq));
+            const buffer = ctx.createBuffer(1, totalSamples, sampleRate);
+            const data = buffer.getChannelData(0);
+
+            // Inisialisasi petikan (eksitasi noise yang sudah diperhalus agar seperti pick/kuku)
+            const delayLine = new Float32Array(period);
+            let prevInit = 0;
+            for (let i = 0; i < period; i++) {
+                const white = Math.random() * 2 - 1;
+                prevInit = prevInit * (1 - brightness) + white * brightness;
+                delayLine[i] = prevInit;
+            }
+
+            // Simulasi pantulan gelombang di sepanjang senar
+            let ptr = 0;
+            let prevSample = 0;
+            for (let i = 0; i < totalSamples; i++) {
+                const current = delayLine[ptr];
+                // Low-pass averaging filter meniru redaman alami senar logam/nylon
+                const nextVal = damping * 0.5 * (current + prevSample);
+                prevSample = current;
+                delayLine[ptr] = nextVal;
+
+                // Envelope attack sangat singkat (2ms) agar tidak klik kasar
+                const attackEnv = i < 90 ? (i / 90) : 1.0;
+                data[i] = current * attackEnv;
+
+                ptr++;
+                if (ptr >= period) ptr = 0;
+            }
+            return buffer;
+        }
+
+        function triggerStringVibration(stringNum, durationMs = 2200) {
             if (!stringNum) return;
             const line = document.getElementById(`vis-str-${stringNum}`);
             const lbl = document.getElementById(`lbl-str-${stringNum}`);
@@ -737,40 +791,44 @@
             }, durationMs);
         }
 
+        // Memainkan 1 Senar Gitar Akustik Realistis
         function playNote(freq, label, stringNum = null) {
             const ctx = getAudioContext();
             const now = ctx.currentTime;
 
-            const osc1 = ctx.createOscillator();
-            const osc2 = ctx.createOscillator();
-            const gain = ctx.createGain();
-            const filter = ctx.createBiquadFilter();
+            // Senar bass (6,5,4) sedikit lebih hangat dan sustain panjang dibanding senar tipis (1,2)
+            const isBass = freq < 160;
+            const brightness = isBass ? 0.36 : 0.52;
+            const damping = isBass ? 0.9975 : 0.9955;
 
-            osc1.type = 'triangle';
-            osc2.type = 'sawtooth';
-            osc1.frequency.setValueAtTime(freq, now);
-            osc2.frequency.setValueAtTime(freq, now);
+            const stringBuffer = createPluckedStringBuffer(ctx, freq, 2.8, brightness, damping);
+            const source = ctx.createBufferSource();
+            source.buffer = stringBuffer;
 
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(1800, now);
-            filter.frequency.exponentialRampToValueAtTime(450, now + 1.8);
+            // Resonansi Bodi Kayu Gitar Akustik (~115 Hz & ~240 Hz)
+            const bodyResonance = ctx.createBiquadFilter();
+            bodyResonance.type = 'peaking';
+            bodyResonance.frequency.setValueAtTime(125, now);
+            bodyResonance.Q.setValueAtTime(2.2, now);
+            bodyResonance.gain.setValueAtTime(4.5, now);
 
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.28, now + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 2.2);
+            const warmthFilter = ctx.createBiquadFilter();
+            warmthFilter.type = 'lowpass';
+            warmthFilter.frequency.setValueAtTime(3400, now);
 
-            osc1.connect(filter);
-            osc2.connect(filter);
-            filter.connect(gain);
-            gain.connect(ctx.destination);
+            const masterGain = ctx.createGain();
+            masterGain.gain.setValueAtTime(0.85, now);
+            masterGain.gain.exponentialRampToValueAtTime(0.001, now + 2.75);
 
-            osc1.start(now);
-            osc2.start(now);
-            osc1.stop(now + 2.25);
-            osc2.stop(now + 2.25);
+            source.connect(bodyResonance);
+            bodyResonance.connect(warmthFilter);
+            warmthFilter.connect(masterGain);
+            masterGain.connect(ctx.destination);
+
+            source.start(now);
 
             if (stringNum) {
-                triggerStringVibration(stringNum, 2100);
+                triggerStringVibration(stringNum, 2200);
             }
 
             if (label) {
@@ -778,38 +836,95 @@
             }
         }
 
-        function strumChord(notes, delayStep = 0.045) {
+        // Memainkan 1 Nada Gitar Elektrik Overdrive Realistis (Ampli + Speaker Cabinet)
+        function playElectricNote(freq, stringNum = null, durationSec = 1.4) {
+            const ctx = getAudioContext();
+            const now = ctx.currentTime;
+
+            // Senar elektrik memiliki sustain lebih panjang & cerah sebelum masuk pickup
+            const stringBuffer = createPluckedStringBuffer(ctx, freq, durationSec, 0.62, 0.9982);
+            const source = ctx.createBufferSource();
+            source.buffer = stringBuffer;
+
+            // Pre-amp mid boost (karakter pickup humbucker)
+            const pickupMid = ctx.createBiquadFilter();
+            pickupMid.type = 'peaking';
+            pickupMid.frequency.setValueAtTime(850, now);
+            pickupMid.Q.setValueAtTime(1.4, now);
+            pickupMid.gain.setValueAtTime(6.0, now);
+
+            // Stage Overdrive / Distortion
+            const overdrive = ctx.createWaveShaper();
+            overdrive.curve = getWarmOverdriveCurve(26);
+            overdrive.oversample = '4x';
+
+            // Guitar Speaker Cabinet Simulator (memangkas frekuensi tinggi tajam > 3.2kHz agar tidak bunyi lebah/robot)
+            const cabinetLowpass = ctx.createBiquadFilter();
+            cabinetLowpass.type = 'lowpass';
+            cabinetLowpass.frequency.setValueAtTime(2900, now);
+            cabinetLowpass.Q.setValueAtTime(1.1, now);
+
+            const cabinetHighpass = ctx.createBiquadFilter();
+            cabinetHighpass.type = 'highpass';
+            cabinetHighpass.frequency.setValueAtTime(95, now);
+
+            const outGain = ctx.createGain();
+            outGain.gain.setValueAtTime(0.24, now);
+            outGain.gain.setValueAtTime(0.24, now + durationSec * 0.65);
+            outGain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+
+            source.connect(pickupMid);
+            pickupMid.connect(overdrive);
+            overdrive.connect(cabinetHighpass);
+            cabinetHighpass.connect(cabinetLowpass);
+            cabinetLowpass.connect(outGain);
+            outGain.connect(ctx.destination);
+
+            source.start(now);
+
+            if (stringNum) {
+                triggerStringVibration(stringNum, durationSec * 900);
+            }
+        }
+
+        function strumAcousticChord(notes, delayStep = 0.042) {
             notes.forEach((item, i) => {
                 setTimeout(() => playNote(item.f, null, item.s), i * delayStep * 1000);
             });
         }
 
+        function strumElectricChord(notes, durationSec = 1.2, delayStep = 0.018) {
+            notes.forEach((item, i) => {
+                setTimeout(() => playElectricNote(item.f, item.s, durationSec), i * delayStep * 1000);
+            });
+        }
+
         function playAcousticChordDemo() {
-            document.getElementById('audioStatus').textContent = "Memutar contoh progresi kunci akustik: G — C — D";
+            document.getElementById('audioStatus').textContent = "Memutar contoh genjrengan akustik: G — C — D";
             // G Major (Senar 6-1)
-            strumChord([
+            strumAcousticChord([
                 { f: 98.00, s: 6 }, { f: 123.47, s: 5 }, { f: 146.83, s: 4 },
                 { f: 196.00, s: 3 }, { f: 246.94, s: 2 }, { f: 392.00, s: 1 }
             ]);
             // C Major (Senar 5-1)
-            setTimeout(() => strumChord([
+            setTimeout(() => strumAcousticChord([
                 { f: 130.81, s: 5 }, { f: 164.81, s: 4 }, { f: 196.00, s: 3 },
                 { f: 261.63, s: 2 }, { f: 329.63, s: 1 }
-            ]), 1100);
+            ]), 1150);
             // D Major (Senar 4-1)
-            setTimeout(() => strumChord([
+            setTimeout(() => strumAcousticChord([
                 { f: 146.83, s: 4 }, { f: 220.00, s: 3 }, { f: 293.66, s: 2 }, { f: 369.99, s: 1 }
-            ]), 2200);
+            ]), 2300);
         }
 
         function playPowerChordDemo() {
-            document.getElementById('audioStatus').textContent = "Memutar contoh Power Chord elektrik: E5 — G5 — A5";
+            document.getElementById('audioStatus').textContent = "Memutar contoh Power Chord overdrive: E5 — G5 — A5";
             // E5 (Senar 6, 5, 4)
-            strumChord([{ f: 82.41, s: 6 }, { f: 123.47, s: 5 }, { f: 164.81, s: 4 }], 0.02);
+            strumElectricChord([{ f: 82.41, s: 6 }, { f: 123.47, s: 5 }, { f: 164.81, s: 4 }], 0.95);
             // G5 (Senar 6, 5, 4)
-            setTimeout(() => strumChord([{ f: 98.00, s: 6 }, { f: 146.83, s: 5 }, { f: 196.00, s: 4 }], 0.02), 900);
+            setTimeout(() => strumElectricChord([{ f: 98.00, s: 6 }, { f: 146.83, s: 5 }, { f: 196.00, s: 4 }], 0.95), 950);
             // A5 (Senar 6, 5, 4)
-            setTimeout(() => strumChord([{ f: 110.00, s: 6 }, { f: 164.81, s: 5 }, { f: 220.00, s: 4 }], 0.02), 1800);
+            setTimeout(() => strumElectricChord([{ f: 110.00, s: 6 }, { f: 164.81, s: 5 }, { f: 220.00, s: 4 }], 1.5), 1900);
         }
 
         // Modals Logic
